@@ -1,0 +1,104 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import '../styles/navbar.css';
+import '../styles/hero.css';
+interface Props { title?: string; }
+const { title = 'Affan Ahmad Khan — Code, creativity and curiosity.' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const navigation = [
+  { href: '/', label: 'Home' },
+  { href: '/work/', label: 'Work' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const isActive = (href: string) => href === path;
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content="Affan Ahmad Khan. Code, creativity and curiosity." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#141414" data-light-color="#F5F5F3" data-dark-color="#141414" />
+  <link rel="icon" type="image/svg+xml" href="/favicon-dark.svg" data-adaptive-favicon data-light-icon="/favicon.svg" data-dark-icon="/favicon-dark.svg" />
+  <script is:inline>
+    // Static content is the baseline; an unavailable storage or browser API is not a gate.
+    const root = document.documentElement;
+    try {
+      const stored = localStorage.getItem('affan-portfolio-v3-theme');
+      if (stored === 'light' || stored === 'dark') root.dataset.theme = stored;
+    } catch {}
+    const dark = root.dataset.theme === 'dark';
+    const chrome = document.querySelector('meta[name="theme-color"]');
+    if (chrome) chrome.content = dark ? '#141414' : '#F5F5F3';
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', dark ? 'dark' : 'light');
+    document.querySelector('[data-adaptive-favicon]')?.setAttribute('href', dark ? '/favicon-dark.svg' : '/favicon.svg');
+    if (typeof HTMLDialogElement !== 'undefined' && typeof HTMLDialogElement.prototype.showModal === 'function') {
+      root.dataset.navPending = '';
+      window.addEventListener('load', () => { delete root.dataset.navPending; }, { once: true });
+    }
+    if (location.pathname === '/') {
+      root.dataset.homeWordmark = 'pending';
+      window.addEventListener('load', () => {
+        if (root.dataset.homeWordmark === 'pending') delete root.dataset.homeWordmark;
+      }, { once: true });
+    }
+    window.addEventListener('pagereveal', event => {
+      if (event.viewTransition?.types?.has('portfolio-navigation')) root.dataset.routeArrival = 'true';
+    });
+  </script>
+</head>
+<body class:list={[{'home-route': path === '/'}]}>
+  <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-resizable-navbar="true" data-navbar-compact="false">
+      <div class="navbar-inner">
+      <div class="navbar-brand">
+        {path !== "/" && <a class="profile-back" href="/#profile"  aria-label="Back to homepage">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5-7 7 7 7M5 12h14"/></svg>
+        </a>}
+        <a class="wordmark" href={path === "/" ? "#profile" : "/#profile"}  aria-label="Affan Ahmad Khan, personal portfolio"><span class="wordmark-name">Affan Ahmad Khan<span aria-hidden="true">.</span></span></a>
+      </div>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        {navigation.map(item => <a href={item.href}  aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
+      </nav>
+      <div class="navbar-tools">
+       <a class="booking-link desktop-booking" href="https://booking.affan.co.in/">Booking <span aria-hidden="true">↗</span></a>
+      <div class="theme-toggle-track">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" hidden>
+        <svg data-theme-icon="moon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6.5 6.5 0 0 0 8.268 8.268c.344-.215.825-.004.803.401Z"/></svg>
+        <svg data-theme-icon="sun" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+      </div>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation-drawer" hidden>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      </div>
+      </div>
+    </header>
+    <dialog id="mobile-navigation-drawer" class="mobile-drawer" aria-labelledby="mobile-navigation-title">
+      <div class="drawer-heading">
+        <p id="mobile-navigation-title" class="drawer-title">Affan Ahmad Khan<span aria-hidden="true">.</span></p>
+        <button id="menu-close" class="menu-close" type="button" aria-label="Close navigation">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <nav aria-label="Mobile navigation">
+        {navigation.map(item => <a href={item.href}  aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
+        <a class="booking-link" href="https://booking.affan.co.in/">Booking <span aria-hidden="true">↗</span></a>
+      </nav>
+    </dialog>
+  <main id="main"><slot /></main>
+  <script>
+    import { initNavbar } from '../lib/navbar';
+    import { initThemeToggle } from '../lib/theme';
+    const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
+    if (button) initThemeToggle(button);
+    initNavbar();
+  </script>
+</body>
+</html>
