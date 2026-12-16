@@ -1,0 +1,24 @@
+/* Optional semantic-token preset; override --cf-theme-{light,dark}-* as needed. */
+:root {
+  color-scheme: light;
+  --canvas: var(--cf-theme-light-canvas, #F6F5F3);
+  --surface: var(--cf-theme-light-surface, #FFFFFF);
+  --ink: var(--cf-theme-light-ink, #252525);
+  --muted: var(--cf-theme-light-muted, #5B5B5B);
+  --accent: var(--cf-theme-light-accent, #AC3928);
+  --on-accent: var(--cf-theme-light-on-accent, #FFFFFF);
+  --rule: var(--cf-theme-light-rule, #D4D0CA);
+  --scroll-thumb: var(--cf-theme-light-scroll-thumb, #958D85);
+  --focus: var(--accent);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: var(--cf-theme-dark-canvas, #191919);
+  --surface: var(--cf-theme-dark-surface, #252525);
+  --ink: var(--cf-theme-dark-ink, #EEEEEB);
+  --muted: var(--cf-theme-dark-muted, #B8B8B5);
+  --accent: var(--cf-theme-dark-accent, #F0A08C);
+  --on-accent: var(--cf-theme-dark-on-accent, #191919);
+  --rule: var(--cf-theme-dark-rule, #444340);
+  --scroll-thumb: var(--cf-theme-dark-scroll-thumb, #827C76);
+}

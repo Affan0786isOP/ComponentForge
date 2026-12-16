@@ -1,0 +1,37 @@
+/* Actual control states, not autonomous demo animations. All geometry stays
+   inside the original SVG slot; no layout properties are animated. */
+[data-native-icon] { display: block; flex: none; }
+.native-menu-icon line { transform-box: fill-box; transform-origin: center; }
+#menu-toggle[aria-expanded="true"] [data-menu-line="top"],
+#menu-close [data-menu-line="top"] { transform: translateY(6px) rotate(45deg); }
+#menu-toggle[aria-expanded="true"] [data-menu-line="middle"],
+#menu-close [data-menu-line="middle"] { opacity: 0; }
+#menu-toggle[aria-expanded="true"] [data-menu-line="bottom"],
+#menu-close [data-menu-line="bottom"] { transform: translateY(-6px) rotate(-45deg); }
+.native-action-icon [data-icon-state] { display: none; }
+.native-action-icon [data-icon-state="idle"] { display: inline; }
+[data-action-state] .native-action-icon [data-icon-state="idle"] { display: none; }
+[data-action-state="pending"] .native-action-icon [data-icon-state="pending"],
+[data-action-state="confirmed"] .native-action-icon [data-icon-state="confirmed"],
+[data-action-state="initiated"] .native-action-icon [data-icon-state="initiated"],
+[data-action-state="failed"] .native-action-icon [data-icon-state="failed"] { display: inline; }
+.native-icon-spinner, .native-icon-check, .native-download-arrow,
+[data-theme-icon], [data-gallery-direction] { transform-box: view-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .native-menu-icon line { transition: transform 180ms var(--ease-out, ease-out), opacity 120ms ease-out; }
+  [data-action-state="pending"] .native-icon-spinner { animation: native-icon-spin 650ms linear infinite; }
+  [data-action-state="confirmed"] .native-icon-check { animation: native-icon-check 220ms ease-out both; }
+  [data-action-state="initiated"] .native-download-arrow { animation: native-download 240ms ease-out; }
+  [data-icon-motion] [data-theme-icon]:not([hidden]) { animation: native-theme-settle 220ms ease-out; }
+  [data-icon-motion] [data-gallery-direction="prev"] { animation: native-nudge-prev 180ms ease-out; }
+  [data-icon-motion] [data-gallery-direction="next"] { animation: native-nudge-next 180ms ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .native-menu-icon line, .native-action-icon *, [data-theme-icon], [data-gallery-direction] { animation: none !important; transition: none !important; }
+}
+@keyframes native-icon-spin { to { transform: rotate(360deg); } }
+@keyframes native-icon-check { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes native-download { 50% { transform: translateY(2px); } }
+@keyframes native-theme-settle { from { opacity: .65; transform: scale(.88) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes native-nudge-prev { 50% { transform: translateX(-2px); } }
+@keyframes native-nudge-next { 50% { transform: translateX(2px); } }

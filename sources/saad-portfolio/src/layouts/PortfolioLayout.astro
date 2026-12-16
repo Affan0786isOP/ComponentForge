@@ -4,15 +4,20 @@ import '@fontsource-variable/instrument-sans';
 import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import instrumentLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import '../styles/native-state-icons.css';
+import NativeStateIcon from '../components/NativeStateIcon.astro';
+import printStyles from '../styles/print.css?raw';
+import PrintIdentity from '../components/PrintIdentity.astro';
 import PageScrollbar from '../components/PageScrollbar.astro';
 import PullToRefresh from '../components/PullToRefresh.astro';
 import Overscroll from '../components/Overscroll.astro';
 import ContextMenu from '../components/ContextMenu.astro';
 import portfolio from '../../data/portfolio.json';
 import { isProduction, productionOrigin, canonicalUrl, pageSchema } from '../lib/seo';
-interface Props { title?: string; description?: string; notFound?: boolean; }
-const { title = portfolio.seo.title, description = portfolio.seo.description, notFound = false } = Astro.props;
-const indexable = isProduction && !notFound;
+interface Props { title?: string; description?: string; notFound?: boolean; noindex?: boolean; }
+const { title = portfolio.seo.title, description = portfolio.seo.description, notFound = false, noindex = false } = Astro.props;
+// Supporting notices (privacy) stay out of search results and the sitemap.
+const indexable = isProduction && !notFound && !noindex;
 const siteOrigin = isProduction ? productionOrigin : (import.meta.env.VERCEL_URL ? `https://${import.meta.env.VERCEL_URL}` : Astro.url.origin);
 const socialImage = new URL('/images/mohd-saad-social.jpg', siteOrigin).href;
 const navigation = [
@@ -107,7 +112,7 @@ const isActive = (href: string) => href.split('#')[0] === path;
       </button>
       </div>
       <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation-drawer" hidden>
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <NativeStateIcon kind="menu" />
       </button>
       </div>
       </div>
@@ -116,21 +121,23 @@ const isActive = (href: string) => href.split('#')[0] === path;
       <div class="drawer-heading">
         <p id="mobile-navigation-title" class="drawer-title">Mohd Saad<span aria-hidden="true">.</span></p>
         <button id="menu-close" class="menu-close" type="button" aria-label="Close navigation">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          <NativeStateIcon kind="menu" />
         </button>
       </div>
       <nav aria-label="Mobile navigation">
         {navigation.map(item => <a href={item.href} data-astro-prefetch={isActive(item.href) ? "false" : "tap"} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
       </nav>
     </dialog>
-    <main id="main" class="wrap" tabindex="-1"><slot /></main>
-    <footer class="site-footer wrap"><p>Mohd Saad</p><button type="button" data-context-menu-preference hidden>Menu: custom</button><a href="/#profile" data-astro-prefetch={path === "/" ? "false" : "hover"}>Home ↑</a></footer>
+    <main id="main" class="wrap" tabindex="-1"><PrintIdentity path={path} /><slot /><PrintIdentity path={path} footer /></main>
+    <footer class="site-footer wrap"><p class="footer-identity">Mohd Saad<span class="footer-privacy"><span aria-hidden="true">·</span><a href="/privacy/" data-astro-prefetch="false" aria-current={path === "/privacy/" ? "page" : undefined}>Privacy</a></span></p><button type="button" data-context-menu-preference hidden>Menu: custom</button><a href="/#profile" data-astro-prefetch={path === "/" ? "false" : "hover"}>Home ↑</a></footer>
     {!notFound && <PageScrollbar />}
     {!notFound && <PullToRefresh />}
     {!notFound && <Overscroll />}
     <ContextMenu />
+    <style is:inline media="print" set:html={printStyles}></style>
     <script>
       import { initThemeToggle } from '../lib/theme';
+      import { initPrintEdition } from '../lib/print-edition';
       import { initNavbar } from '../lib/navbar';
       import { initNavigationPrefetch } from '../lib/navigation-prefetch';
       import { registerOfflineFallback } from '../lib/register-sw';
@@ -138,6 +145,7 @@ const isActive = (href: string) => href.split('#')[0] === path;
       if (button) initThemeToggle(button);
       initNavbar();
       initNavigationPrefetch();
+      initPrintEdition();
       if (!document.body.classList.contains('not-found-route')) registerOfflineFallback();
     </script>
   </body>

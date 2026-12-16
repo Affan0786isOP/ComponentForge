@@ -1,0 +1,25 @@
+{
+  "name": "componentforge",
+  "description": "ComponentForge component validation workspace",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "playwright test",
+    "dev": "vite --host 127.0.0.1 --port 4173 --strictPort",
+    "build": "vite build",
+    "prepare-demo": "node -e \"require('node:fs').copyFileSync('components/theme-switcher/theme-init.js','public/theme-init.js')\"",
+    "predev": "npm run prepare-demo",
+    "prebuild": "npm run prepare-demo"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.4"
+  },
+  "private": true
+}
