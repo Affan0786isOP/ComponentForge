@@ -8,3 +8,7 @@ Review component props, state, dependencies, providers, hooks, assets, responsiv
 ## V3 Glass Navbar
 
 Use [the isolated material](../components/glass-navbar/README.md), not the full portfolio stylesheet. It supports the host's existing navigation/scroll state; CSS-only frost is the baseline, optional SVG refraction is attached after mount and cleaned up on unmount. Preserve license notices. Do not apply an opaque child panel over the backdrop. The original V3 Astro controller is a separate reference snapshot. The standalone adapter needs type-check and browser validation in a consuming app.
+
+## Theme Switcher
+
+Use the [standalone theme controller](../components/theme-switcher/README.md) instead of importing the original portfolio layout. Load the classic head bootstrap before paint, then mount the native or React control once. The default light/dark token preset is optional. Configure `data-cf-theme-dark-class="dark"` if the host uses class-based Tailwind dark mode. The adapter uses React only; no framer-motion dependency.
