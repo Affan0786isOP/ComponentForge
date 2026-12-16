@@ -1,5 +1,6 @@
 // Radial reveal adapted from PULSE-2.1 src/lib/useSystemTheme.ts at 0b4160f.
 import { syncFavicon } from './favicon';
+import { pulseIcon } from './native-state-icons';
 type Theme = 'light' | 'dark';
 type RadialTransition = {
   ready: Promise<void>;
@@ -36,6 +37,7 @@ export function initThemeToggle(button: HTMLButtonElement): void {
     root.dataset.theme = desired;
     try { localStorage.setItem(storageKey, desired); } catch { /* Theme still works in this tab. */ }
     sync();
+    if (!active) pulseIcon(button);
   }
   function resync(): void {
     let stored: Theme;
@@ -102,6 +104,7 @@ export function initThemeToggle(button: HTMLButtonElement): void {
         pseudoElement: '::view-transition-new(root)',
       });
       await finished;
+      if (id === generation) pulseIcon(button);
     } catch {
       transition?.skipTransition();
       if (id === generation) apply();

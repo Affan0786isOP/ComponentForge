@@ -166,6 +166,12 @@ figcaption { color: var(--muted); font-size: var(--type-small); line-height: 1.5
 .email-address { display: inline-flex; min-height: 44px; align-items: center; max-width: 100%; }
 .contact-actions .feature-link { margin-top: 0; }
 .site-footer a { font-size: var(--type-small); }
+/* Quiet legal link beside the name; keeps the footer's two-ended layout. */
+.footer-identity { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 .6em; }
+.footer-privacy { display: inline-flex; align-items: center; gap: .6em; }
+.site-footer .footer-privacy a { min-width: 0; padding-inline: .25rem; }
+.site-footer .footer-privacy a[aria-current="page"] { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .site-footer .footer-privacy a:hover { color: var(--ink); } }
 .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: var(--type-small); }
 @media (min-width: 48rem) {
   .hero { grid-template-columns: minmax(0, 1.45fr) minmax(0, .75fr); align-items: center; gap: var(--space-grid); }
