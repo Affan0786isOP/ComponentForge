@@ -1,4 +1,4 @@
-﻿import { providers } from "./store.mjs";
+import { providers } from "./store.mjs";
 import { resolveItem } from "./resolve.mjs";
 import fs from "node:fs";
 import { spawnSync } from "cross-spawn";
