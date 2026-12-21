@@ -1,3 +1,5 @@
+import AgentLinks from "./AgentLinks";
+import approvals from "../../tooling/previews/approved.json";
 import Sandbox from "./Sandbox";
 import { useState, useEffect } from "react";
 import providers from "../../registry/providers.json";
@@ -75,6 +77,14 @@ export default function Explorer() {
   return (
     <section className="explorer">
       <h2>Upstream library</h2>
+      {data && selected && (
+        <AgentLinks
+          key={"agent/" + id + "/" + selected}
+          id={id + "/" + selected}
+          revision={pin.key}
+          approved={approvals[id as keyof typeof approvals] === pin.key}
+        />
+      )}
       <div className="filters">
         <select
           aria-label="Category"

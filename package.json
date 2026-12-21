@@ -6,12 +6,14 @@
     "test": "playwright test",
     "dev": "vite --host 127.0.0.1 --port 4173 --strictPort",
     "build": "vite build",
-    "prepare-demo": "node tooling/registry.mjs --assets && node tooling/previews/build.mjs",
+    "prepare-demo": "node tooling/registry.mjs --assets && node tooling/previews/build.mjs && node tooling/routing/site.mjs",
     "predev": "npm run prepare-demo",
     "prebuild": "npm run prepare-demo",
     "registry": "node tooling/registry.mjs --write",
     "cf": "node tooling/cli.mjs",
-    "new": "node tooling/new.mjs"
+    "new": "node tooling/new.mjs",
+    "agents": "node tooling/routing/site.mjs",
+    "postbuild": "node tooling/routing/verify-site.mjs"
   },
   "type": "module",
   "devDependencies": {
