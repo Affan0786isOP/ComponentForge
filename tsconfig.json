@@ -17,7 +17,15 @@
       "node"
     ],
     "verbatimModuleSyntax": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "paths": {
+      "@/lib/utils": [
+        "./tooling/fixtures/utils.ts"
+      ],
+      "@/components/*": [
+        "./components/*"
+      ]
+    }
   },
   "include": [
     "components",
