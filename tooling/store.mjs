@@ -21,7 +21,27 @@ function write(file, text) {
   fs.mkdirSync(dirname(dest), { recursive: true });
   const tmp = dest + "." + crypto.randomUUID();
   fs.writeFileSync(tmp, text, { flag: "wx" });
-  fs.renameSync(tmp, dest);
+  // Windows file indexers can briefly hold the destination open.
+  // Keep the original intact for every attempt.
+  try {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        fs.renameSync(tmp, dest);
+        return;
+      } catch (error) {
+        if (!["EPERM", "EBUSY", "EACCES"].includes(error.code) || attempt >= 5)
+          throw error;
+        Atomics.wait(
+          new Int32Array(new SharedArrayBuffer(4)),
+          0,
+          0,
+          25 * 2 ** attempt,
+        );
+      }
+    }
+  } finally {
+    fs.rmSync(tmp, { force: true });
+  }
 }
 const journal = resolve(root, "registry/.sync-transaction");
 function recover() {

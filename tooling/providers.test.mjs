@@ -124,7 +124,15 @@ test("restore a verified snapshot and reject a corrupted rollback target", async
     version: "99.0.0",
     dependencies: { motion: "99.0.0" },
   };
+  let transient = 0;
+  const rename = fs.renameSync;
+  t.mock.method(fs, "renameSync", (from, to) => {
+    if (to.endsWith("SOURCES.md") && transient++ === 0)
+      throw Object.assign(Error("busy"), { code: "EPERM" });
+    return rename(from, to);
+  });
   await store.sync([p], true, false, () => fake);
+  assert.equal(transient, 2);
   assert.equal(store.load(p).version, "99.0.0");
   await store.sync([p], true, true);
   assert.deepEqual(store.load(p), before);
