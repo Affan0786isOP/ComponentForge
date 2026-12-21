@@ -12,7 +12,10 @@ A drag-and-drop context for React. Use when draggable and droppable regions need
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get dndkit/dnd-context --source --json`.
+Copy the [complete directory](../../../distribution/dndkit/dnd-context/) with its relative paths and notices.
+
+- [Entry · dnd-context.tsx](../../../distribution/dndkit/dnd-context/dnd-context.tsx)
+- [LICENSE.txt](../../../distribution/dndkit/dnd-context/LICENSE.txt)
 
 Preserve the [license](../../../licenses/dndkit.txt), local edits and snapshot `7d24fd538625ef0fe198fe5d2c1cf54db474b7c0b2861de4e9338ecde8ccb29f`.
 

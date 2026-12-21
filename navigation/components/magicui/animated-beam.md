@@ -12,7 +12,11 @@ An animated SVG connection between two measured elements. Use when a decorative 
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get magicui/animated-beam --source --json`.
+Copy the [complete directory](../../../distribution/magicui/animated-beam/) with its relative paths and notices.
+
+- [Entry · animated-beam.tsx](../../../distribution/magicui/animated-beam/animated-beam.tsx)
+- [utils.ts](../../../distribution/magicui/animated-beam/utils.ts)
+- [LICENSE.txt](../../../distribution/magicui/animated-beam/LICENSE.txt)
 
 Preserve the [license](../../../licenses/magicui.txt), local edits and snapshot `7526e41b84e4df720a0d23849a39ef79bb3afa75c4615603491086f5b2a18435`.
 

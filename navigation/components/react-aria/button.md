@@ -12,7 +12,10 @@ A press-aware accessible Button primitive. Use when the host needs consistent mo
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get react-aria/button --source --json`.
+Copy the [complete directory](../../../distribution/react-aria/button/) with its relative paths and notices.
+
+- [Entry · button.tsx](../../../distribution/react-aria/button/button.tsx)
+- [LICENSE.txt](../../../distribution/react-aria/button/LICENSE.txt)
 
 Preserve the [license](../../../licenses/react-aria.txt), local edits and snapshot `3d78ccea6b4df289eb74d22eb7f0ed4af6d7bc95acf0a92fe0cc43f644c0cf68`.
 

@@ -12,7 +12,10 @@ A React Three Fiber canvas with a box mesh. Use as a minimal starting scene in a
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get r3f/cube --source --json`.
+Copy the [complete directory](../../../distribution/r3f/cube/) with its relative paths and notices.
+
+- [Entry · cube.tsx](../../../distribution/r3f/cube/cube.tsx)
+- [LICENSE.txt](../../../distribution/r3f/cube/LICENSE.txt)
 
 Preserve the [license](../../../licenses/r3f.txt), local edits and snapshot `804b0a9c6076b88d9345e37b29dffdf2c65a51e6405de069994daf8286480bab`.
 

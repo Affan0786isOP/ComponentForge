@@ -12,7 +12,10 @@ A shared renderer for transient toast notifications. Use for brief nonblocking c
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get sonner/toaster --source --json`.
+Copy the [complete directory](../../../distribution/sonner/toaster/) with its relative paths and notices.
+
+- [Entry · toaster.tsx](../../../distribution/sonner/toaster/toaster.tsx)
+- [LICENSE.txt](../../../distribution/sonner/toaster/LICENSE.txt)
 
 Preserve the [license](../../../licenses/sonner.txt), local edits and snapshot `e1a01f2ab842b25f7c482af0b1ed35a74896d2d4fe4184b5253524de6f080428`.
 

@@ -12,7 +12,10 @@ A resizable panel group for split workspaces. Use when users benefit from adjust
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get panels/group --source --json`.
+Copy the [complete directory](../../../distribution/panels/group/) with its relative paths and notices.
+
+- [Entry · group.tsx](../../../distribution/panels/group/group.tsx)
+- [LICENSE.txt](../../../distribution/panels/group/LICENSE.txt)
 
 Preserve the [license](../../../licenses/panels.txt), local edits and snapshot `ffe7617958475d020b0c88a017266119c59a4f750aae796ce3e658348e5a18e4`.
 

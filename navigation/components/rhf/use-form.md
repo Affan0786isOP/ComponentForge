@@ -12,7 +12,10 @@ Form state, registration and validation through useForm. Use for multiple fields
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get rhf/use-form --source --json`.
+Copy the [complete directory](../../../distribution/rhf/use-form/) with its relative paths and notices.
+
+- [Entry · use-form.tsx](../../../distribution/rhf/use-form/use-form.tsx)
+- [LICENSE.txt](../../../distribution/rhf/use-form/LICENSE.txt)
 
 Preserve the [license](../../../licenses/rhf.txt), local edits and snapshot `a39f7e61debef49fabd51340d15e9295d961e119e4cac1cbe45010db3c54e3af`.
 

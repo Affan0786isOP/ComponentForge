@@ -2,7 +2,7 @@
 
 Reusable UI components for developers and AI agents, with original implementations and integrations from 19 providers.
 
-**For AI agents** — Start with [ROUTING.md](ROUTING.md). GitHub read access is enough. Local tools are optional. Already know the ID or provider? Go directly to `navigation/components/ID.md` or `navigation/providers/PROVIDER.md`.
+**For AI agents** — Start with [ROUTING.md](ROUTING.md). GitHub read access is enough. Local tools are optional. Already know the ID or provider? Go directly to `navigation/components/ID.md` or `navigation/providers/PROVIDER.md`. For [icons](navigation/icons/README.md), open one range.
 
 ## Try the gallery
 

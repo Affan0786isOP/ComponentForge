@@ -1,0 +1,8 @@
+# Keep materialized source identical to the CLI on Windows as well as Linux.
+/distribution/** text eol=lf linguist-generated=true
+# Preserve upstream notices verbatim, including the final blank line in Recharts.
+/distribution/**/LICENSE.txt whitespace=-blank-at-eof
+/navigation/components/** text eol=lf linguist-generated=true
+/navigation/icons/** text eol=lf linguist-generated=true
+/navigation/providers/** text eol=lf linguist-generated=true
+/ROUTING.md text eol=lf

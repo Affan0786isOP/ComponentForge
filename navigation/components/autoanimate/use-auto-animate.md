@@ -11,7 +11,10 @@ Automatic transitions for children of a React container. Use for ordinary insert
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get autoanimate/use-auto-animate --source --json`.
+Copy the [complete directory](../../../distribution/autoanimate/use-auto-animate/) with its relative paths and notices.
+
+- [Entry · use-auto-animate.tsx](../../../distribution/autoanimate/use-auto-animate/use-auto-animate.tsx)
+- [LICENSE.txt](../../../distribution/autoanimate/use-auto-animate/LICENSE.txt)
 
 Preserve the [license](../../../licenses/autoanimate.txt), local edits and snapshot `d12bc78978c4aa368f62a39536b6d3ce0329f7b48306cfb3db4e982269d5dcb2`.
 
