@@ -23,7 +23,7 @@ export function prepareUpdate(report, run) {
     "",
     "License unchanged (" +
       change.license +
-      "). Registry validation, build and React fixture passed. Preview approval remains separate.",
+      "). Registry, Git navigation, build and React fixture passed. Review the new pin before publishing source or previews.",
     "",
     "## Dependency and source changes",
     "",
@@ -49,7 +49,15 @@ export function prepareUpdate(report, run) {
   );
   if (open.length > 1) throw Error("Duplicate active update PRs");
   run("git", ["switch", "-c", branch]);
-  run("git", ["add", "registry", "licenses", "SOURCES.md"]);
+  run("git", [
+    "add",
+    "registry",
+    "licenses",
+    "SOURCES.md",
+    "ROUTING.md",
+    "navigation",
+    "distribution",
+  ]);
   run("git", ["commit", "-m", title]);
   const ref = "refs/heads/" + branch;
   const remote = run("git", ["ls-remote", "--heads", "origin", ref])

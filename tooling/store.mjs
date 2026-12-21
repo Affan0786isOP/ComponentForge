@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { candidate, hash } from "./fetch.mjs";
+import { changes, publish } from "./navigation/files.mjs";
 import providers from "../registry/providers.json" with { type: "json" };
 import semver from "semver";
 for (const p of providers) validate("provider", p);
@@ -16,7 +17,7 @@ const lockPath = "registry/upstream.lock.json";
 export const lock = fs.existsSync(resolve(root, lockPath))
   ? JSON.parse(read(lockPath))
   : {};
-function write(file, text) {
+export function write(file, text) {
   const dest = resolve(root, file);
   fs.mkdirSync(dirname(dest), { recursive: true });
   const tmp = dest + "." + crypto.randomUUID();
@@ -24,29 +25,32 @@ function write(file, text) {
   // Windows file indexers can briefly hold the destination open.
   // Keep the original intact for every attempt.
   try {
-    for (let attempt = 0; ; attempt++) {
-      try {
-        fs.renameSync(tmp, dest);
-        return;
-      } catch (error) {
-        if (!["EPERM", "EBUSY", "EACCES"].includes(error.code) || attempt >= 5)
-          throw error;
-        Atomics.wait(
-          new Int32Array(new SharedArrayBuffer(4)),
-          0,
-          0,
-          25 * 2 ** attempt,
-        );
-      }
-    }
+    renameWithRetry(tmp, dest);
   } finally {
     fs.rmSync(tmp, { force: true });
+  }
+}
+export function renameWithRetry(from, to) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      fs.renameSync(from, to);
+      return;
+    } catch (error) {
+      if (!["EPERM", "EBUSY", "EACCES"].includes(error.code) || attempt >= 7)
+        throw error;
+      Atomics.wait(
+        new Int32Array(new SharedArrayBuffer(4)),
+        0,
+        0,
+        25 * 2 ** attempt,
+      );
+    }
   }
 }
 const journal = resolve(root, "registry/.sync-transaction");
 function recover() {
   if (!fs.existsSync(journal)) return;
-  const { pid, old, previous } = JSON.parse(read(journal));
+  const { pid, old, previous, navigation = {} } = JSON.parse(read(journal));
   if (pid !== process.pid) {
     try {
       process.kill(pid, 0);
@@ -55,8 +59,10 @@ function recover() {
       if (e.code !== "ESRCH") throw e;
     }
   }
-  if (hash(read(lockPath)) === old && previous !== null)
-    write("SOURCES.md", previous);
+  if (hash(read(lockPath)) === old) {
+    publish(navigation, write);
+    if (previous !== null) write("SOURCES.md", previous);
+  }
   fs.unlinkSync(journal);
 }
 recover();
@@ -113,6 +119,7 @@ export async function sync(
 ) {
   const report = [],
     next = { ...lock },
+    snapshots = new Map(),
     pending = [];
   for (const p of selected) {
     const old = lock[p.id];
@@ -159,12 +166,23 @@ export async function sync(
       previous: old?.key,
       date: new Date().toISOString().slice(0, 10),
     };
+    snapshots.set(p.id, d);
     pending.push(() => {
       write(path(p, key), raw);
       if (!old) write("licenses/" + p.id + ".txt", d.license);
     });
   }
   if (apply && pending.length) {
+    // Compute and validate the full navigation diff before publishing any
+    // revision. Read-only discovery never imports the generator or catalog.
+    const { check, render } = await import("./navigation/build.mjs");
+    check();
+    const { before, after } = changes(
+      render({
+        pins: next,
+        snapshot: (p) => snapshots.get(p.id) ?? load(p),
+      }),
+    );
     const prior = { ...lock };
     const priorText = read(lockPath);
     if (JSON.stringify(JSON.parse(priorText)) !== JSON.stringify(prior))
@@ -177,7 +195,12 @@ export async function sync(
       const marker = resolve(staging, "journal");
       fs.writeFileSync(
         marker,
-        JSON.stringify({ pid: process.pid, old: hash(priorText), previous }),
+        JSON.stringify({
+          pid: process.pid,
+          old: hash(priorText),
+          previous,
+          navigation: before,
+        }),
       );
       fs.linkSync(marker, journal);
       try {
@@ -185,7 +208,9 @@ export async function sync(
           throw Error("Lock changed during sync");
         for (const stage of pending) stage();
         Object.assign(lock, next);
+        publish(after, write);
         write("SOURCES.md", sources());
+        check();
         write(lockPath, JSON.stringify(next, null, 2) + "\n");
       } catch (error) {
         for (const key of Object.keys(lock)) delete lock[key];

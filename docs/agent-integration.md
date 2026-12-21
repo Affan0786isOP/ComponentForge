@@ -42,4 +42,6 @@ Use [the routing directory](../ROUTING.md) for repository navigation and [the CL
 
 ## Verification
 
+See [Git navigation maintenance and measurements](git-navigation.md) for the file-read tests, review process and token counts.
+
 Run npm run check, npm run build and npm test after installing Playwright engines. The routing regression suite has 100 labeled phrases with four prompt forms each, plus alias and edge-case tests. It tracks top-1, top-3 and maximum response bytes. These are synthetic regression checks. Independent human labels are needed for a held-out accuracy estimate. The byte check is a conservative proxy for prompt size on these examples and excludes source.

@@ -109,13 +109,36 @@ test("CLI JSON success and failure", (t) => {
   }
 });
 
-test("restore a verified snapshot and reject a corrupted rollback target", async (t) => {
+function storeFixture(t) {
   const dir = fs.mkdtempSync(".cf-rollback-");
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  fs.cpSync("registry", join(dir, "registry"), { recursive: true });
-  fs.mkdirSync(join(dir, "tooling"));
-  for (const file of ["store.mjs", "fetch.mjs", "validate.mjs"])
-    fs.copyFileSync(join("tooling", file), join(dir, "tooling", file));
+  t.after(() =>
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }),
+  );
+  for (const path of [
+    "registry",
+    "SOURCES.md",
+    "ROUTING.md",
+    "navigation",
+    "distribution",
+    "tooling/navigation",
+    "tooling/previews/approved.json",
+    "tooling/store.mjs",
+    "tooling/fetch.mjs",
+    "tooling/validate.mjs",
+    "tooling/resolve.mjs",
+    "tooling/merge.mjs",
+  ])
+    fs.cpSync(path, join(dir, path), { recursive: true });
+  return dir;
+}
+
+test("restore a verified snapshot and reject a corrupted rollback target", async (t) => {
+  const dir = storeFixture(t);
+  const windowsGuide = "navigation/providers/motion.md";
+  fs.writeFileSync(
+    join(dir, windowsGuide),
+    read(windowsGuide).replaceAll("\n", "\r\n"),
+  );
   const store = await import("../" + dir + "/tooling/store.mjs");
   const p = store.providers.find((x) => x.id === "motion");
   const before = store.load(p);
@@ -134,8 +157,16 @@ test("restore a verified snapshot and reject a corrupted rollback target", async
   await store.sync([p], true, false, () => fake);
   assert.equal(transient, 2);
   assert.equal(store.load(p).version, "99.0.0");
+  const entry = "distribution/motion/fade-up/fade-up.tsx";
+  const guide = "navigation/components/motion/fade-up.md";
+  assert.match(store.read(guide), /Pending review/);
+  assert.doesNotMatch(store.read(guide), /distribution\//);
+  assert.match(store.read("navigation/providers/motion.md"), /99\.0\.0/);
+  assert.ok(!fs.existsSync(join(dir, entry)));
   await store.sync([p], true, true);
   assert.deepEqual(store.load(p), before);
+  assert.equal(store.read(entry), read(entry));
+  assert.equal(store.read(guide), read(guide));
   const pin = store.read("registry/upstream.lock.json");
   fs.appendFileSync(
     join(
@@ -148,6 +179,62 @@ test("restore a verified snapshot and reject a corrupted rollback target", async
   );
   await assert.rejects(store.sync([p], true, true), /Integrity/);
   assert.equal(store.read("registry/upstream.lock.json"), pin);
+});
+
+test("failed lock publication restores generated sources, indexes and attribution", async (t) => {
+  const dir = storeFixture(t);
+  const store = await import("../" + dir + "/tooling/store.mjs");
+  const { check } = await import("../" + dir + "/tooling/navigation/build.mjs");
+  const selected = store.providers.filter((x) =>
+    ["lucide", "motion"].includes(x.id),
+  );
+  const rename = fs.renameSync;
+  t.mock.method(fs, "renameSync", (from, to) => {
+    if (to.endsWith("upstream.lock.json")) {
+      assert.match(
+        store.read("navigation/icons/lucide/a.md"),
+        /Pending review/,
+      );
+      assert.ok(
+        !fs.existsSync(join(dir, "distribution/motion/fade-up/LICENSE.txt")),
+      );
+      throw Error("Simulated publication failure");
+    }
+    return rename(from, to);
+  });
+  await assert.rejects(
+    store.sync(selected, true, false, (p) => ({
+      ...store.load(p),
+      version: "99.0.0",
+    })),
+    /Simulated publication failure/,
+  );
+  assert.equal(
+    store.read("registry/upstream.lock.json"),
+    read("registry/upstream.lock.json"),
+  );
+  assert.ok(!fs.existsSync(join(dir, "registry/.sync-transaction")));
+  check();
+});
+
+test("sync refuses stale generated files before it touches the lock", async (t) => {
+  const dir = storeFixture(t);
+  const store = await import("../" + dir + "/tooling/store.mjs");
+  const p = store.providers.find((x) => x.id === "motion");
+  const path = "navigation/providers/motion.md";
+  fs.writeFileSync(join(dir, path), "local edit");
+  await assert.rejects(
+    store.sync([p], true, false, () => ({
+      ...store.load(p),
+      version: "99.0.0",
+    })),
+    /Stale navigation/,
+  );
+  assert.equal(store.read(path), "local edit");
+  assert.equal(
+    store.read("registry/upstream.lock.json"),
+    read("registry/upstream.lock.json"),
+  );
 });
 
 import { reconcile } from "./merge.mjs";
@@ -205,39 +292,30 @@ test("reject registry scripts, malformed responses and invalid archives", async 
   await assert.rejects(candidate(providers[1]));
 });
 test("interrupted publication restores sources from the previous verified lock", async (t) => {
-  const dir = fs.mkdtempSync(".cf-rollback-");
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  fs.cpSync("registry", join(dir, "registry"), { recursive: true });
-  fs.mkdirSync(join(dir, "tooling"));
-  for (const file of ["store.mjs", "fetch.mjs", "validate.mjs"])
-    fs.copyFileSync(join("tooling", file), join(dir, "tooling", file));
+  const dir = storeFixture(t);
+  const prior = "navigation/providers/sonner.md",
+    extra = "navigation/icons/lucide/z-2.md";
   fs.writeFileSync(
     join(dir, "registry/.sync-transaction"),
     JSON.stringify({
       pid: 99999999,
       old: hash(read("registry/upstream.lock.json")),
       previous: sources(),
+      navigation: { [prior]: read(prior), [extra]: null },
     }),
   );
   fs.writeFileSync(join(dir, "SOURCES.md"), "incomplete");
+  fs.writeFileSync(join(dir, prior), "incomplete");
+  fs.writeFileSync(join(dir, extra), "incomplete");
   const store = await import("../" + dir + "/tooling/store.mjs");
   assert.equal(store.read("SOURCES.md"), sources());
+  assert.equal(store.read(prior), read(prior));
+  assert.ok(!fs.existsSync(join(dir, extra)));
   assert.ok(!fs.existsSync(join(dir, "registry/.sync-transaction")));
 });
 
 test("provider refresh preserves a nonoverlapping host edit and rejects overlapping changes", async (t) => {
-  const dir = fs.mkdtempSync(".cf-rollback-");
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  fs.cpSync("registry", join(dir, "registry"), { recursive: true });
-  fs.mkdirSync(join(dir, "tooling"));
-  for (const file of [
-    "store.mjs",
-    "fetch.mjs",
-    "validate.mjs",
-    "resolve.mjs",
-    "merge.mjs",
-  ])
-    fs.copyFileSync(join("tooling", file), join(dir, "tooling", file));
+  const dir = storeFixture(t);
   const store = await import("../" + dir + "/tooling/store.mjs");
   const { resolveItem: install } = await import(
     "../" + dir + "/tooling/resolve.mjs"

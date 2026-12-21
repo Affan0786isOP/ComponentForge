@@ -3,7 +3,7 @@ import { dirname, resolve } from "node:path";
 import rules from "../../registry/routing.json" with { type: "json" };
 import originals from "../../registry/registry.json" with { type: "json" };
 import approved from "../previews/approved.json" with { type: "json" };
-import { providers, load, lock } from "../store.mjs";
+import { providers, load, lock, renameWithRetry } from "../store.mjs";
 import { get } from "./router.mjs";
 const base = resolve("public/api/v1");
 const dir = base + ".stage";
@@ -81,5 +81,5 @@ for (const p of providers) {
 for (const m of originals)
   if (!["deprecated", "reference"].includes(m.status)) writeEntry(m.name, true);
 fs.rmSync(base, { recursive: true, force: true });
-fs.renameSync(dir, base);
+renameWithRetry(dir, base);
 console.log("Generated agent endpoints for", count, "entries");

@@ -4,8 +4,8 @@ Apple-style frosted, **refracting** surfaces: a CSS layer that paints the tint a
 
 Most "glassmorphism" recipes are `backdrop-filter: blur()` plus a white overlay, which reads as a blurred rectangle. This skill carries the other half — the refraction — plus the handful of rules that decide whether glass looks like glass or like a gray box. Every rule here came from a UI that looked wrong before it looked right.
 
-![Liquid glass panels, dark theme](docs/demo-dark.png)
-![Liquid glass panels, light theme](docs/demo-light.png)
+[Liquid glass panels, dark theme](https://github.com/stormaref/LiquidGlassSkill/blob/a524ea8604061eeb01b3a471f7ce80562278f050/docs/demo-dark.png)
+[Liquid glass panels, light theme](https://github.com/stormaref/LiquidGlassSkill/blob/a524ea8604061eeb01b3a471f7ce80562278f050/docs/demo-light.png)
 
 Both shots are `assets/demo.html` rendered as-is — the CSS layer alone, no refraction, which is also the fallback every non-Chromium browser gets. The colour in the panels is the ambient backdrop showing through; the tint itself is colorless.
 

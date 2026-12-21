@@ -1,3 +1,10 @@
+# v2.2.0 Git navigation (unreleased)
+
+- Start at the README and follow the routing matrix, with shortcuts for known IDs and icon ranges.
+- Added guides for 19 providers, 15 categories and 21 non-icon entries, plus 10 composition recipes and 8 compatibility guides.
+- Published reviewed source and notices at stable paths. Provider sync updates navigation and withholds unreviewed source until approval.
+- Added [navigation verification and measured read costs](docs/git-navigation.md). Existing CLI commands and static endpoints remain available.
+
 # v2.1.0 agent routing (unreleased)
 
 - Added scoped intent routing, host-aware plans and exact source retrieval.
