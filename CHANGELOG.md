@@ -5,4 +5,11 @@
 - Added a lazy gallery explorer with deep links and virtualized icon indexes.
 - Preserved original commands and fixed Windows registry validation.
 
-Still under review are isolated live upstream previews, visual regression coverage, complete framework and package manager testing, deeper host analysis, three-way customization merging, sync recovery and automated update PR verification. Keep this version unpublished until those checks are complete.
+- Added opaque-origin previews for reviewed snapshots, viewport and motion controls, and visual checks.
+- Added revision receipts and opt-in three-way updates for source customizations.
+- Added transaction recovery, Astro and Next.js production fixtures and npm, pnpm, Yarn and Bun coverage.
+- Added the DevForge selection helper for shortlists and selected dependency plans.
+
+## Release gates
+
+Review both draft pull requests and verify permissions for the manual update workflow on the default branch. The workflow logic is tested with simulated Git and GitHub operations. No live maintenance PR has been dispatched. Publication, deployment and merging require separate approval.
