@@ -12,7 +12,7 @@ import schema from '../registry/schemas/component.json' with { type: 'json' };
 const validate = new Ajv({ allErrors: true }).compile(schema);
 const assets = new Map();
 const read = (p) => readFileSync(p, 'utf8');
-const manifests = globSync('components/*/component.json').sort();
+const manifests = globSync('components/*/component.json').map(p => p.replaceAll('\\', '/')).sort();
 if (!manifests.length) throw Error('No components');
 const entries = manifests.map((path) => {
   const m = JSON.parse(read(path));
@@ -39,7 +39,7 @@ const entries = manifests.map((path) => {
 const target = 'registry/registry.json';
 const output = JSON.stringify(entries, null, 2) + '\n';
 if (process.argv.includes('--write')) writeFileSync(target, output);
-else if (read(target) !== output)
+else if (read(target).replaceAll('\r\n', '\n') !== output)
   throw Error('Stale registry. Run npm run registry');
 if (process.argv.includes('--assets')) {
   mkdirSync('public', { recursive: true });
