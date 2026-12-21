@@ -1,0 +1,281 @@
+[
+  {
+    "id": "shadcn",
+    "repo": "shadcn-ui/ui",
+    "pkg": "-",
+    "docs": "https://ui.shadcn.com",
+    "category": "controls",
+    "items": [
+      "button",
+      "dialog"
+    ],
+    "registry": "https://ui.shadcn.com/r/styles/new-york-v4/",
+    "method": "registry",
+    "symbol": "",
+    "requires": {
+      "class-variance-authority": "0.7.1",
+      "radix-ui": "1.9.1",
+      "clsx": "2.1.1",
+      "tailwind-merge": "3.7.3"
+    }
+  },
+  {
+    "id": "lucide",
+    "repo": "lucide-icons/lucide",
+    "pkg": "lucide-react",
+    "docs": "https://lucide.dev",
+    "category": "icons",
+    "items": [
+      "arrow-right"
+    ],
+    "method": "icons",
+    "symbol": "ArrowRight",
+    "requires": {}
+  },
+  {
+    "id": "motion",
+    "repo": "motiondivision/motion",
+    "pkg": "motion",
+    "docs": "https://motion.dev",
+    "category": "animations",
+    "items": [
+      "fade-up"
+    ],
+    "method": "preset",
+    "symbol": "",
+    "requires": {}
+  },
+  {
+    "id": "magicui",
+    "repo": "magicuidesign/magicui",
+    "pkg": "-",
+    "docs": "https://magicui.design",
+    "category": "animations",
+    "items": [
+      "animated-beam"
+    ],
+    "registry": "https://magicui.design/r/",
+    "method": "registry",
+    "symbol": "",
+    "requires": {
+      "motion": "15.0.3",
+      "clsx": "2.1.1",
+      "tailwind-merge": "3.7.3"
+    }
+  },
+  {
+    "id": "bklit",
+    "repo": "bklit/bklit-ui",
+    "pkg": "-",
+    "docs": "https://ui.bklit.com",
+    "category": "charts",
+    "items": [
+      "line-chart"
+    ],
+    "registry": "https://ui.bklit.com/r/",
+    "method": "registry",
+    "symbol": "",
+    "requires": {
+      "d3-scale": "4.0.3",
+      "d3-array": "3.2.5",
+      "d3-shape": "3.2.1",
+      "@types/d3-array": "3.2.2",
+      "@types/d3-scale": "4.0.9",
+      "@types/d3-shape": "3.2.0",
+      "motion": "15.0.3",
+      "clsx": "2.1.1",
+      "tailwind-merge": "3.7.3"
+    },
+    "tags": [
+      "animated",
+      "data"
+    ]
+  },
+  {
+    "id": "radix",
+    "repo": "radix-ui/primitives",
+    "pkg": "radix-ui",
+    "docs": "https://www.radix-ui.com",
+    "category": "overlays",
+    "items": [
+      "dialog"
+    ],
+    "method": "package",
+    "symbol": "Dialog",
+    "requires": {}
+  },
+  {
+    "id": "floating",
+    "repo": "floating-ui/floating-ui",
+    "pkg": "@floating-ui/react",
+    "docs": "https://floating-ui.com",
+    "category": "overlays",
+    "items": [
+      "use-floating"
+    ],
+    "method": "package",
+    "symbol": "useFloating",
+    "requires": {}
+  },
+  {
+    "id": "recharts",
+    "repo": "recharts/recharts",
+    "pkg": "recharts",
+    "docs": "https://recharts.org",
+    "category": "charts",
+    "items": [
+      "line-chart"
+    ],
+    "method": "package",
+    "symbol": "LineChart",
+    "requires": {
+      "react-is": "19.3.1"
+    }
+  },
+  {
+    "id": "embla",
+    "repo": "davidjerleke/embla-carousel",
+    "pkg": "embla-carousel-react",
+    "docs": "https://www.embla-carousel.com",
+    "category": "navigation",
+    "items": [
+      "carousel"
+    ],
+    "method": "package",
+    "symbol": "default",
+    "requires": {}
+  },
+  {
+    "id": "dndkit",
+    "repo": "clauderic/dnd-kit",
+    "pkg": "@dnd-kit/core",
+    "docs": "https://dndkit.com",
+    "category": "layouts",
+    "items": [
+      "dnd-context"
+    ],
+    "method": "package",
+    "symbol": "DndContext",
+    "requires": {}
+  },
+  {
+    "id": "sonner",
+    "repo": "emilkowalski/sonner",
+    "pkg": "sonner",
+    "docs": "https://sonner.emilkowal.ski",
+    "category": "notifications",
+    "items": [
+      "toaster"
+    ],
+    "method": "package",
+    "symbol": "Toaster",
+    "requires": {}
+  },
+  {
+    "id": "rhf",
+    "repo": "react-hook-form/react-hook-form",
+    "pkg": "react-hook-form",
+    "docs": "https://react-hook-form.com",
+    "category": "forms",
+    "items": [
+      "use-form"
+    ],
+    "method": "package",
+    "symbol": "useForm",
+    "requires": {}
+  },
+  {
+    "id": "tanstack-table",
+    "repo": "TanStack/table",
+    "pkg": "@tanstack/react-table",
+    "docs": "https://tanstack.com/table",
+    "category": "tables",
+    "items": [
+      "use-react-table"
+    ],
+    "method": "package",
+    "symbol": "useTable",
+    "requires": {}
+  },
+  {
+    "id": "tanstack-virtual",
+    "repo": "TanStack/virtual",
+    "pkg": "@tanstack/react-virtual",
+    "docs": "https://tanstack.com/virtual",
+    "category": "layouts",
+    "items": [
+      "use-virtualizer"
+    ],
+    "method": "package",
+    "symbol": "useVirtualizer",
+    "requires": {}
+  },
+  {
+    "id": "react-aria",
+    "repo": "adobe/react-spectrum",
+    "pkg": "react-aria-components",
+    "docs": "https://react-aria.adobe.com",
+    "category": "accessibility",
+    "items": [
+      "button"
+    ],
+    "method": "package",
+    "symbol": "Button",
+    "requires": {}
+  },
+  {
+    "id": "panels",
+    "repo": "bvaughn/react-resizable-panels",
+    "pkg": "react-resizable-panels",
+    "docs": "https://react-resizable-panels.vercel.app",
+    "category": "layouts",
+    "items": [
+      "group"
+    ],
+    "method": "package",
+    "symbol": "Group",
+    "requires": {}
+  },
+  {
+    "id": "r3f",
+    "repo": "pmndrs/react-three-fiber",
+    "pkg": "@react-three/fiber",
+    "docs": "https://r3f.docs.pmnd.rs",
+    "category": "3d",
+    "items": [
+      "cube"
+    ],
+    "method": "preset",
+    "symbol": "",
+    "requires": {
+      "three": "0.188.0",
+      "@types/three": "0.187.0"
+    }
+  },
+  {
+    "id": "phosphor",
+    "repo": "phosphor-icons/react",
+    "pkg": "@phosphor-icons/react",
+    "docs": "https://phosphoricons.com",
+    "category": "icons",
+    "items": [
+      "arrow-right"
+    ],
+    "method": "icons",
+    "symbol": "ArrowRightIcon",
+    "requires": {}
+  },
+  {
+    "id": "autoanimate",
+    "repo": "formkit/auto-animate",
+    "pkg": "@formkit/auto-animate",
+    "docs": "https://auto-animate.formkit.com",
+    "category": "animations",
+    "items": [
+      "use-auto-animate"
+    ],
+    "method": "package",
+    "symbol": "useAutoAnimate",
+    "requires": {}
+  }
+]

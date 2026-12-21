@@ -1,0 +1,44 @@
+{
+  "license": "MIT License\n\nCopyright (c) 2019-2025 Poimandres\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+  "spdx": "MIT",
+  "files": {},
+  "items": [
+    "cube"
+  ],
+  "dependencies": {
+    "@react-three/fiber": "9.8.2"
+  },
+  "peers": {
+    "expo": ">=43.0",
+    "react": ">=19 <19.4",
+    "three": ">=0.156",
+    "expo-gl": ">=11.0",
+    "react-dom": ">=19 <19.4",
+    "expo-asset": ">=8.4",
+    "react-native": ">=0.78",
+    "expo-file-system": ">=11.0"
+  },
+  "version": "9.8.2",
+  "commit": "e6ec3506ebf7879c26bd5ac27986b5d4421f3254",
+  "sha256": "db98d14ff474684e018c6103437b85ba919b83b24c5a1fbf1f0deb58dd96d465",
+  "optional": {
+    "expo": {
+      "optional": true
+    },
+    "expo-gl": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "expo-asset": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "expo-file-system": {
+      "optional": true
+    }
+  }
+}

@@ -16,6 +16,7 @@ export default defineConfig({
     command: 'npm run dev',
     url: 'http://127.0.0.1:4173/',
     reuseExistingServer: !process.env.CI,
-    timeout: 30000,
+    timeout: 240000,
   },
 });
+

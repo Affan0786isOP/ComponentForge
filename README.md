@@ -1,6 +1,6 @@
 # ComponentForge
 
-A copy-and-own web component registry for developers and [DevForge](https://github.com/Affan0786isOP/DevForge). Use Node 24 and npm from the checkout.
+A registry of original components and integrations from 19 providers for developers and [DevForge](https://github.com/Affan0786isOP/DevForge). Use Node 24 and npm from the checkout.
 
 ```sh
 npm ci
@@ -9,7 +9,22 @@ npm run dev
 
 Open [the gallery](http://127.0.0.1:4173/) to test live previews, filter by adapter and download guides.
 
-## Install from a reviewed checkout
+## Select a React integration
+
+Run these commands in a reviewed checkout. A scoped add without --dry-run installs missing dependencies using the host package manager and writes the selected source, license and revision receipt under components/forge. Keep the host project on a clean branch and inspect the plan before applying it.
+
+```sh
+npm run cf -- providers
+npm run cf -- search "animated chart"
+npm run cf -- add shadcn/button --dir ../app --dry-run
+npm run cf -- doctor
+```
+
+See the [CLI, architecture and migration guide](docs/v2.md), [source inventory](SOURCES.md) and [draft release notes](CHANGELOG.md). Global publication and deployment remain pending.
+
+The first gallery build installs the separate preview lockfile. Open Explore 19 providers to try reviewed integrations, inspect sources, switch frame width or simulate reduced motion. Run npm run cf -- outdated to refresh local update indicators.
+
+## Original components
 
 ```sh
 node tooling/cli.mjs list
@@ -19,7 +34,7 @@ node tooling/cli.mjs check glass-navbar --framework react --dir ../my-app
 node tooling/cli.mjs diff glass-navbar --framework react --dir ../my-app
 ```
 
-Use a trusted host root. Omit the framework for vanilla. The CLI copies source and notices, never installs dependencies or wires host entry points. Read the copied guide. Check lists every file and diff lists only changed or missing files. Exit codes are 0 for success, 1 for differences and 2 for errors. Add refuses modified files. For upgrades, install into an empty staging directory and merge reviewed changes in your host. No npm publication is required.
+Use a trusted host root. Omit the framework for vanilla. For unqualified IDs the CLI copies source and notices. Install any dependencies listed by the guide and wire your host entry points. Read the copied guide. Check lists every file and diff lists only changed or missing files. Exit codes are 0 for success, 1 for differences and 2 for errors. Add refuses modified files. For upgrades, install into an empty staging directory and merge reviewed changes in your host. No npm publication is required.
 
 ## Catalog
 

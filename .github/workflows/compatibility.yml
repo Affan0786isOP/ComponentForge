@@ -1,0 +1,40 @@
+﻿name: compatibility
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node tooling/isolated.mjs
+  hosts:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [npm, pnpm, yarn, bun, next, astro]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Prepare host package manager
+        run: |
+          case "${{ matrix.host }}" in
+            bun) npm install --prefix "$RUNNER_TEMP/host" bun@1.5.0 ;;
+            pnpm) npm install --prefix "$RUNNER_TEMP/host" pnpm@10.34.10 ;;
+            yarn) npm install --prefix "$RUNNER_TEMP/host" yarn@1.22.22 ;;
+          esac
+          echo "$RUNNER_TEMP/host/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: node tooling/frameworks.mjs ${{ matrix.host }}

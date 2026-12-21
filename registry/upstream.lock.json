@@ -1,0 +1,97 @@
+{
+  "shadcn": {
+    "version": "d8a66330abb31b472c88f5a90031a7c61496be586b1d4e80967634562e6b1450",
+    "key": "14d276f0681d12589f8cc0c8991358cc8e7b5741527fe520a99422365c58e0d7",
+    "date": "2026-12-21"
+  },
+  "motion": {
+    "version": "15.0.3",
+    "key": "a968f495b2263092cf57ae1d2f0dd8cdfaddb4904289112f2e97abe2a667ef6c",
+    "date": "2026-12-21"
+  },
+  "magicui": {
+    "version": "199ce6bb0bad940ab3c33b0517ca2fc5489f1e34c6b98d35718fbbea23fef1bd",
+    "key": "7526e41b84e4df720a0d23849a39ef79bb3afa75c4615603491086f5b2a18435",
+    "date": "2026-12-21"
+  },
+  "bklit": {
+    "version": "671a8d16a800823296867bc20e8bb9bb2e3a512795f21950396acdaf538d8686",
+    "key": "dcceec6e556922aa62e8ffc85cf9ec130e0f2483f63d1eef0cd0d30eaf17ec27",
+    "date": "2026-12-21"
+  },
+  "radix": {
+    "version": "1.9.1",
+    "key": "4d1c2bd2eaed699e6e166da5f7a57bc71d0d49cdc61a65ec21a6ce73016e8245",
+    "date": "2026-12-21"
+  },
+  "floating": {
+    "version": "0.27.20",
+    "key": "027ff2bea4a40ac7a4b446897dfc50d8e5872a0b21f01fa1be8fe141a2bdd792",
+    "date": "2026-12-21"
+  },
+  "recharts": {
+    "version": "3.11.3",
+    "key": "ab350dbcb7081c400490809418a5e9989fc3d45e2426ff4277093b2792238983",
+    "date": "2026-12-21"
+  },
+  "embla": {
+    "version": "8.6.0",
+    "key": "2317d1f2acc3691463a79213d4908bbf721c1b390762fd6b7e01d504618f00a0",
+    "date": "2026-12-21"
+  },
+  "dndkit": {
+    "version": "6.3.1",
+    "key": "7d24fd538625ef0fe198fe5d2c1cf54db474b7c0b2861de4e9338ecde8ccb29f",
+    "date": "2026-12-21"
+  },
+  "sonner": {
+    "version": "2.0.8",
+    "key": "e1a01f2ab842b25f7c482af0b1ed35a74896d2d4fe4184b5253524de6f080428",
+    "date": "2026-12-21"
+  },
+  "rhf": {
+    "version": "7.94.0",
+    "key": "a39f7e61debef49fabd51340d15e9295d961e119e4cac1cbe45010db3c54e3af",
+    "date": "2026-12-21"
+  },
+  "tanstack-table": {
+    "version": "9.3.3",
+    "key": "86f1ac2310f7c819fbee134005540b192dfb0afc448653987d3c75556e9ff716",
+    "date": "2026-12-21"
+  },
+  "tanstack-virtual": {
+    "version": "3.15.4",
+    "key": "2453a19f46be4a43eae06e878c832f725ed51c41c1bc3f576881ca7f7c6cda07",
+    "date": "2026-12-21"
+  },
+  "react-aria": {
+    "version": "1.23.0",
+    "key": "3d78ccea6b4df289eb74d22eb7f0ed4af6d7bc95acf0a92fe0cc43f644c0cf68",
+    "date": "2026-12-21"
+  },
+  "panels": {
+    "version": "4.27.6",
+    "key": "ffe7617958475d020b0c88a017266119c59a4f750aae796ce3e658348e5a18e4",
+    "date": "2026-12-21"
+  },
+  "r3f": {
+    "version": "9.8.2",
+    "key": "804b0a9c6076b88d9345e37b29dffdf2c65a51e6405de069994daf8286480bab",
+    "date": "2026-12-21"
+  },
+  "autoanimate": {
+    "version": "0.11.0",
+    "key": "d12bc78978c4aa368f62a39536b6d3ce0329f7b48306cfb3db4e982269d5dcb2",
+    "date": "2026-12-21"
+  },
+  "lucide": {
+    "version": "1.94.0",
+    "key": "32b2cdea5913398a65b1ffc5d18888489176974d6c5d00cf92245a3583e7fcee",
+    "date": "2026-12-21"
+  },
+  "phosphor": {
+    "version": "2.1.10",
+    "key": "b8ca787dcd52af78bc9b6dd29b55353942568ceaf7bae9bc3d0293c65a2c2581",
+    "date": "2026-12-21"
+  }
+}
