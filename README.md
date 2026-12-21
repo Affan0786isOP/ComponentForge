@@ -34,3 +34,16 @@ All three start experimental. Original [Saad](sources/saad-portfolio/), [V3](sou
 Each component owns a [schema-validated manifest](registry/schemas/component.json). The generator builds a deterministic [index](registry/registry.json) for selective agent discovery, the gallery and the CLI. Physical paths are explicit so existing integrations can migrate independently. [Shared conventions](foundations/) keep tokens and accessibility consistent. The validation workspace is private and separate from copied runtime files.
 
 Run `npm run check` for metadata, TypeScript and CLI tests. Build all demo entries with `npm run build`. Install browser engines with `npx playwright install --with-deps chromium firefox webkit`, then run `npm test`. See [contribution and extraction workflow](CONTRIBUTING.md).
+
+## v2 provider preview
+
+Discover 19 providers and install individual React integrations from a reviewed checkout.
+
+```sh
+npm run cf -- providers
+npm run cf -- search "animated chart"
+npm run cf -- add shadcn/button --dir ../app --dry-run
+npm run cf -- doctor
+```
+
+See the [CLI, architecture and migration guide](docs/v2.md), [source inventory](SOURCES.md) and [draft release notes](CHANGELOG.md). Global publication and deployment remain pending.

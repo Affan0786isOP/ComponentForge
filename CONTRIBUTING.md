@@ -20,3 +20,7 @@ Use a feature branch and one scoped PR. Search the registry first. When a consum
 | deprecated | Replacement and migration instructions, installation disabled |
 
 Validation checks evidence presence for alpha through stable. Reviewers verify its scope and accuracy.
+
+## Upstream providers
+
+Start with [the v2 contributor guide](docs/v2.md). Keep original source notices intact. Include a small fixture, verified package and license metadata and evidence from the isolated installation suite. Review generated diffs before submitting.
