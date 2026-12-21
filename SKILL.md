@@ -1,6 +1,6 @@
 ---
 name: componentforge
-description: Find and preview reusable controls, charts, icons, motion, and layout components from a trusted ComponentForge checkout.
+description: Select reusable controls, charts, icons, motion and layouts from ComponentForge over GitHub or in an offline checkout.
 ---
 
-Read [AGENTS.md](AGENTS.md) once. Use route for one intent, plan for a composition and get for a known ID. Stop at the selected metadata unless integration needs the guide or source. Preserve compatibility warnings. For web-only discovery start at the gallery's /llms.txt.
+Follow [ROUTING.md](ROUTING.md) once per task. If using this skill outside the repository, open the [GitHub copy](https://github.com/Affan0786isOP/ComponentForge/blob/main/ROUTING.md). Reuse the selected ID, revision and compatibility warnings. Retrieve source only for integration. On a deployed gallery start at /llms.txt.
