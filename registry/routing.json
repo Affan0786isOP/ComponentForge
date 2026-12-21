@@ -1,0 +1,356 @@
+[
+  {
+    "category": "controls",
+    "ids": [
+      "shadcn/button",
+      "react-aria/button"
+    ],
+    "aliases": [
+      "button",
+      "btn",
+      "cta",
+      "call to action",
+      "submit button",
+      "action button",
+      "primary button",
+      "pressable"
+    ]
+  },
+  {
+    "category": "controls",
+    "ids": [
+      "react-aria/button",
+      "shadcn/button"
+    ],
+    "aliases": [
+      "accessible button",
+      "aria button",
+      "keyboard friendly button",
+      "accessible cta",
+      "accessible control",
+      "screen reader button",
+      "accessible btn"
+    ]
+  },
+  {
+    "category": "overlays",
+    "ids": [
+      "shadcn/dialog",
+      "radix/dialog"
+    ],
+    "aliases": [
+      "dialog",
+      "modal",
+      "popup",
+      "pop up",
+      "modal window",
+      "confirmation dialog",
+      "dialog box",
+      "lightbox dialog"
+    ]
+  },
+  {
+    "category": "overlays",
+    "ids": [
+      "radix/dialog",
+      "shadcn/dialog"
+    ],
+    "aliases": [
+      "headless modal",
+      "unstyled dialog",
+      "primitive dialog",
+      "headless dialog",
+      "unstyled modal",
+      "radix popup",
+      "dialog primitive"
+    ]
+  },
+  {
+    "category": "overlays",
+    "ids": [
+      "floating/use-floating"
+    ],
+    "aliases": [
+      "tooltip",
+      "hover information",
+      "anchor positioning",
+      "position popover",
+      "tooltip positioning",
+      "floating label position",
+      "anchor a tooltip",
+      "popover positioning"
+    ]
+  },
+  {
+    "category": "animations",
+    "ids": [
+      "motion/fade-up"
+    ],
+    "aliases": [
+      "fade",
+      "fade up",
+      "fade in",
+      "entrance animation",
+      "slide in",
+      "appear animation",
+      "fade upward",
+      "reveal animation"
+    ]
+  },
+  {
+    "category": "animations",
+    "ids": [
+      "autoanimate/use-auto-animate"
+    ],
+    "aliases": [
+      "auto animate",
+      "automatic layout animation",
+      "animate list changes",
+      "automatic animation",
+      "autoanimate",
+      "animate layout changes",
+      "list transitions"
+    ]
+  },
+  {
+    "category": "animations",
+    "ids": [
+      "magicui/animated-beam"
+    ],
+    "aliases": [
+      "animated beam",
+      "connect nodes",
+      "magic beam",
+      "flowing beam",
+      "beam",
+      "connector animation",
+      "connection beam"
+    ]
+  },
+  {
+    "category": "charts",
+    "ids": [
+      "bklit/line-chart",
+      "recharts/line-chart"
+    ],
+    "aliases": [
+      "animated chart",
+      "moving line graph",
+      "animated data visualization",
+      "animated analytics chart",
+      "animated graph",
+      "animated line chart",
+      "animated line graph",
+      "animated data chart"
+    ]
+  },
+  {
+    "category": "charts",
+    "ids": [
+      "recharts/line-chart",
+      "bklit/line-chart"
+    ],
+    "aliases": [
+      "chart",
+      "graph",
+      "line chart",
+      "line graph",
+      "data visualization",
+      "plot a trend",
+      "trend plot",
+      "time series plot"
+    ]
+  },
+  {
+    "category": "layouts",
+    "ids": [
+      "dndkit/dnd-context"
+    ],
+    "aliases": [
+      "drag reorder",
+      "sortable list",
+      "draggable",
+      "drag and drop",
+      "dnd",
+      "reorder items",
+      "drag drop",
+      "dragging"
+    ]
+  },
+  {
+    "category": "tables",
+    "ids": [
+      "tanstack-table/use-react-table"
+    ],
+    "aliases": [
+      "table",
+      "data grid",
+      "tabular data",
+      "sortable table",
+      "datatable",
+      "datagrid",
+      "table sorting",
+      "spreadsheet grid"
+    ]
+  },
+  {
+    "category": "layouts",
+    "ids": [
+      "tanstack-virtual/use-virtualizer"
+    ],
+    "aliases": [
+      "huge list",
+      "infinite scrolling list",
+      "virtualized grid",
+      "virtual list",
+      "large list",
+      "virtualized list",
+      "virtual scrolling",
+      "windowed list"
+    ]
+  },
+  {
+    "category": "layouts",
+    "ids": [
+      "panels/group"
+    ],
+    "aliases": [
+      "split panes",
+      "resizable panels",
+      "resize panels",
+      "split view",
+      "splitter",
+      "adjustable panes",
+      "resizable layout",
+      "resize panes"
+    ]
+  },
+  {
+    "category": "navigation",
+    "ids": [
+      "embla/carousel"
+    ],
+    "aliases": [
+      "swipe gallery",
+      "image slider",
+      "sliding images",
+      "carousel",
+      "slideshow",
+      "image slides",
+      "swipeable gallery",
+      "photo slider"
+    ]
+  },
+  {
+    "category": "notifications",
+    "ids": [
+      "sonner/toaster"
+    ],
+    "aliases": [
+      "toast",
+      "notification bubble",
+      "snackbar",
+      "notify the user",
+      "toaster",
+      "notification",
+      "alert toast",
+      "notify"
+    ]
+  },
+  {
+    "category": "forms",
+    "ids": [
+      "rhf/use-form"
+    ],
+    "aliases": [
+      "form management",
+      "form validation",
+      "react hook form",
+      "form",
+      "validate inputs",
+      "form state",
+      "submit form",
+      "form handling"
+    ]
+  },
+  {
+    "category": "3d",
+    "ids": [
+      "r3f/cube"
+    ],
+    "aliases": [
+      "3d cube",
+      "three dimensional cube",
+      "cube mesh",
+      "cube",
+      "three js cube",
+      "webgl cube",
+      "render cube"
+    ]
+  },
+  {
+    "category": "feedback",
+    "ids": [
+      "animated-icons"
+    ],
+    "aliases": [
+      "loading wheel",
+      "spinner",
+      "status indicator",
+      "loading indicator",
+      "loading icon",
+      "success icon",
+      "error icon",
+      "state icon"
+    ]
+  },
+  {
+    "category": "navigation",
+    "ids": [
+      "glass-navbar"
+    ],
+    "aliases": [
+      "glass header",
+      "glass nav",
+      "glass navbar",
+      "frosted navigation",
+      "navbar",
+      "glass navigation",
+      "frosted header",
+      "navigation bar"
+    ]
+  },
+  {
+    "category": "appearance",
+    "ids": [
+      "theme-switcher"
+    ],
+    "aliases": [
+      "dark mode switch",
+      "light dark toggle",
+      "theme toggle",
+      "dark mode button",
+      "theme switcher",
+      "theme switch",
+      "dark mode",
+      "color scheme toggle"
+    ]
+  },
+  {
+    "category": "icons",
+    "ids": [
+      "lucide/arrow-right",
+      "phosphor/arrow-right"
+    ],
+    "aliases": [
+      "icon",
+      "glyph",
+      "pictogram",
+      "svg icon",
+      "symbol",
+      "vector icon",
+      "outline icon",
+      "iconography"
+    ]
+  }
+]

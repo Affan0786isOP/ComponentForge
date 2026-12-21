@@ -1,5 +1,7 @@
 # ComponentForge
 
+**Agents** · Start with [AGENTS.md](AGENTS.md) or the [routing table](ROUTING.md). Run `node tooling/cli.mjs route "animated chart" --compact --json` for a shortlist. See [integration and API](docs/agent-integration.md).
+
 A registry of original components and integrations from 19 providers for developers and [DevForge](https://github.com/Affan0786isOP/DevForge). Use Node 24 and npm from the checkout.
 
 ```sh

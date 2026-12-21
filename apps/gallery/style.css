@@ -178,3 +178,8 @@ footer {
 .sandbox button {
   min-height: 44px;
 }
+.agent-links {margin:1rem 0; min-width:0; overflow-wrap:anywhere}
+.agent-links summary {cursor:pointer; min-height:44px;display:list-item;align-content:center}
+.agent-links button {margin: 4px; font-size:14px}
+.agent-links .revision {display:block; min-height:0; white-space:normal; overflow-wrap:anywhere}
+.agent-links output {display:block}

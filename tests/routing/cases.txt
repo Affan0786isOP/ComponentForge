@@ -1,0 +1,25 @@
+shadcn/button|a CTA for pricing|save button|call to action|clickable btn
+shadcn/dialog|modal window|show a popup|confirmation dialog|open a pop up
+react-aria/button|accessible button|keyboard friendly button|aria button|accessible CTA
+radix/dialog|headless modal|unstyled dialog|radix popup|primitive dialog
+floating/use-floating|position a tooltip|hover information|anchor positioning|floating tooltip
+motion/fade-up|fade in upwards|entrance animation|motion fade|fade up
+autoanimate/use-auto-animate|auto animate|automatic layout animation|animate list changes|automatic animations
+bklit/line-chart|animated analytics chart|moving line graph|animated data visualization|animated chart without icons
+recharts/line-chart|analytics graph|line chart|timeseries chart|plot a trend
+magicui/animated-beam|animated beam|connect nodes|magic beam|flowing beam
+dndkit/dnd-context|drag reorder|sortable list|draggable widgets|drag and drop
+tanstack-table/use-react-table|sortable table|data grid|advanced tables|tabular data
+tanstack-virtual/use-virtualizer|huge list|infinite scrolling list|virtualized grid|virtual list
+panels/group|split panes|resizable panels|resize panels|split view
+embla/carousel|swipe gallery|image slider|sliding images|carousel
+sonner/toaster|toast|notification bubble|snackbar|notify the user
+rhf/use-form|form management|form validation|react hook form|forms
+r3f/cube|3d cube|three dimensional cube|rotating cube|cube mesh
+lucide/arrow-right|right arrow icon|arrow right glyph|arrow-right icon|lucide arrow right
+phosphor/arrow-right|multi weight arrow right icon|phosphor right arrow|arrow-right icon with weights|phosphor arrow-right
+animated-icons|loading wheel|spinner|status indicator|loading indicator
+glass-navbar|glass header|glass nav|glass navbar|frosted navigation
+theme-switcher|dark mode switch|light dark toggle|theme toggle|dark mode button
+no_match|authentication backend|SQL migration|audio synthesizer|video transcoding
+no_match|date picker|dropdown menu|accordion|command palette

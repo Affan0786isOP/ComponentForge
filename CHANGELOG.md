@@ -1,4 +1,10 @@
-﻿# v2.0.0 release notes (draft)
+# v2.1.0 agent routing (unreleased)
+
+- Added scoped intent routing, host-aware plans and exact source retrieval.
+- Added repository instructions, static agent endpoints and gallery handoffs.
+- Added regression and production endpoint verification.
+
+# v2.0.0 release notes (draft)
 
 - Added 19 provider integrations, pinned catalogs, generated attribution and weekly update checks.
 - Added scoped discovery, JSON plans, selective React installation and guarded source patches.

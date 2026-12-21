@@ -1,3 +1,4 @@
+import AgentLinks from "./AgentLinks";
 import { lazy, Suspense, useState } from "react";
 import { createRoot } from "react-dom/client";
 import catalog from "../../registry/registry.json";
@@ -72,6 +73,9 @@ function Gallery() {
       <h1>
         Component gallery<span>.</span>
       </h1>
+      <p>
+        <a href="/agents/">Agent guide</a>
+      </p>
       <button
         className="library"
         aria-expanded={upstream}
@@ -123,6 +127,7 @@ function Gallery() {
                   npm run cf -- add {m.name}
                   {fw === "vanilla" ? "" : " --framework " + fw} --dir ../my-app
                 </code>
+                <AgentLinks id={m.name} revision={m.version} />
                 <footer>
                   v{m.version}
                   <a

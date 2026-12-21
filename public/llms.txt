@@ -1,0 +1,8 @@
+# ComponentForge
+Start at /api/v1/routes.json and follow one category path under /api/v1/.
+Use the most specific matching alias. Exact ID known? Skip discovery.
+Read /api/v1/components/{id}.json or .md. IDs may include a slash.
+For icons use /api/v1/providers/lucide/{initial}.json or phosphor. Retrieve one letter only.
+Read source only through the selected metadata's source link. Null means pending review.
+Check React support and revision before installing. Missing entry means unavailable.
+For a host-aware dry run use the matching checkout and AGENTS.md.

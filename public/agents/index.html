@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ComponentForge for agents</title>
+<style>body{font:18px/1.65 system-ui;max-width:40em;margin:8vh auto;padding:1rem;color:#252525;background:#f6f5f3}a{color:#933120}h1{font:2.5em Georgia}code{overflow-wrap:anywhere}</style>
+<main><a href="/">ComponentForge</a><h1>Find one component</h1>
+<p>Give your agent <a href="/llms.txt">llms.txt</a>. For a known ID go straight to its JSON file. For example, <a href="/api/v1/components/bklit/line-chart.json">bklit/line-chart</a>.</p>
+<ol><li>Choose one <a href="/api/v1/routes.json">category</a>, such as <a href="/api/v1/categories/charts.json">charts</a>.</li>
+<li>Follow the closest alias to an ID. Check its framework and <a href="/api/v1/versions.json">revision</a>.</li>
+<li>Read the selected guide and preview the changes against a local project.</li></ol>
+<code>node tooling/cli.mjs add bklit/line-chart --dir HOST --dry-run --json</code>
+</main></html>

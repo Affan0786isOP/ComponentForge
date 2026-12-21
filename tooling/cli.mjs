@@ -18,16 +18,44 @@ const {
   allowPositionals: true,
   options: {
     framework: { type: "string" },
+    limit: { type: "string" },
+    ...Object.fromEntries(
+      "best compact explain metadata source dependencies instructions no-new-deps"
+        .split(" ")
+        .map((k) => [k, { type: "boolean" }]),
+    ),
     merge: { type: "boolean" },
     write: { type: "boolean" },
     json: { type: "boolean" },
     check: { type: "boolean" },
     "dry-run": { type: "boolean" },
-    dir: { type: "string", default: "." },
+    dir: { type: "string" },
   },
 });
-const { framework = "vanilla", dir } = opts;
+const { framework = "vanilla", dir = "." } = opts;
 async function run() {
+  if (cmd === "search" && (opts.compact || opts.best || opts.limit))
+    cmd = "route";
+  if (["route", "plan", "get"].includes(cmd)) {
+    if (
+      extra.length ||
+      !term ||
+      opts.merge ||
+      opts.write ||
+      opts.check ||
+      opts["dry-run"]
+    )
+      throw Error("Expected one quoted request");
+    const api = await import("./routing/router.mjs");
+    const result = api[cmd](term, opts);
+    console.log(
+      opts.json || typeof result !== "string"
+        ? JSON.stringify(result, null, opts.json || opts.compact ? 0 : 2)
+        : result,
+    );
+    return;
+  }
+  opts.dir ??= ".";
   if (opts.write && cmd !== "sources") throw Error("Use --write with sources");
   if (opts["dry-run"] && cmd !== "add")
     throw Error("Dry run is for add. Use sync --check to inspect updates.");
