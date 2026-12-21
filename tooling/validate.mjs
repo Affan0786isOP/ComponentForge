@@ -1,4 +1,4 @@
-﻿import Ajv from "ajv";
+import Ajv from "ajv";
 import schema from "../registry/schemas/upstream.json" with { type: "json" };
 import semver from "semver";
 const ajv = new Ajv();

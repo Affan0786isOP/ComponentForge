@@ -1,3 +1,6 @@
+import ts from "typescript";
+import { reconcile, writeHost } from "./merge.mjs";
+import { lock } from "./store.mjs";
 import { validate } from "./validate.mjs";
 import fs from "node:fs";
 import { resolve, dirname, posix } from "node:path";
@@ -6,7 +9,14 @@ import { spawnSync } from "cross-spawn";
 import { load } from "./store.mjs";
 const cn =
   'import { clsx, type ClassValue } from "clsx"; import { twMerge } from "tailwind-merge"; export function cn(...args:ClassValue[]){return twMerge(clsx(args))}\n';
-export function resolveItem(p, item, dir, apply = false, overrides = {}) {
+export function resolveItem(
+  p,
+  item,
+  dir,
+  apply = false,
+  overrides = {},
+  merge = false,
+) {
   validate("overrides", overrides);
   const d = load(p);
   if (!d.items.includes(item) || !/^[-a-z0-9]+$/.test(item))
@@ -44,6 +54,15 @@ export function resolveItem(p, item, dir, apply = false, overrides = {}) {
     "tailwind.config.ts",
     "components.json",
   ].filter(has);
+  const aliases = {};
+  for (const file of ["jsconfig.json", "tsconfig.json"])
+    if (has(file)) {
+      const config = ts.parseConfigFileTextToJson(
+        file,
+        fs.readFileSync(resolve(root, file), "utf8"),
+      );
+      Object.assign(aliases, config.config?.compilerOptions?.paths || {});
+    }
   const manager =
     manifest.packageManager?.split("@")[0] ||
     Object.entries({
@@ -56,44 +75,28 @@ export function resolveItem(p, item, dir, apply = false, overrides = {}) {
   if (!["npm", "yarn", "pnpm", "bun"].includes(manager))
     throw Error("Unsupported manager");
   const required = { ...d.dependencies, ...p.requires };
-  let files = {};
-  if (p.registry) {
-    files["utils.ts"] = cn;
-    for (const [name, text] of Object.entries(d.files)) {
-      if (p.id === "shadcn" && item === "button" && name === "dialog.tsx")
-        continue;
-      const util = "./" + posix.relative(posix.dirname(name), "utils");
-      files[name] = text
-        .replaceAll('"cn"', '"./utils"')
-        .replaceAll('"@/lib/utils"', '"' + util + '"')
-        .replaceAll("@/registry/new-york-v4/ui/button", "./button")
-        .replaceAll("../shimmering-text", "./src/shimmering-text");
-    }
-    if (item === "dialog") required["lucide-react"] = "1.94.0";
-  } else {
-    let symbol = p.symbol;
-    if (p.method === "icons") symbol = d.symbols[item];
-    let code =
-      "export { " +
-      symbol +
-      ' } from "' +
-      p.pkg +
-      (p.id === "autoanimate" ? "/react" : "") +
-      '"';
-    if (p.id === "motion")
-      code =
-        'import { motion, useReducedMotion } from "motion/react"; export function FadeUp({children}:{children: React.ReactNode}) {const reduce=useReducedMotion(); return <motion.div initial={reduce?false:{opacity:0,y:12}} animate={{opacity:1,y:0}}>{children}</motion.div>}';
-    if (p.id === "r3f")
-      code =
-        'import { Canvas } from "@react-three/fiber"; export function Cube(){return <Canvas><mesh rotation={[0.4,0.5,0]}><boxGeometry/><meshNormalMaterial/></mesh></Canvas>}';
-    files[item + ".tsx"] = '"use client";\n' + code + "\n";
-  }
-  files["LICENSE.txt"] = d.license;
+  const files = materialize(p, item, d, required);
+  const previous =
+    merge && lock[p.id].previous
+      ? materialize(p, item, load(p, lock[p.id].previous), {})
+      : {};
+  const writes = [];
+  const receipt = ".componentforge.json";
+  const signedBase =
+    JSON.stringify({ id, revision: lock[p.id].previous }) + "\n";
+  files[receipt] = JSON.stringify({ id, revision: lock[p.id].key }) + "\n";
+  const stamp = resolve(root, "components/forge", id, receipt);
+  const canMerge =
+    merge &&
+    lock[p.id].previous &&
+    fs.existsSync(stamp) &&
+    fs.readFileSync(stamp, "utf8") === signedBase;
   for (const { file, find, replace } of overrides[id] || []) {
     if (
       !find ||
       typeof replace !== "string" ||
       files[file]?.split(find).length !== 2 ||
+      file === receipt ||
       file.includes("LICENSE")
     )
       throw Error("Override conflict " + file);
@@ -146,17 +149,28 @@ export function resolveItem(p, item, dir, apply = false, overrides = {}) {
       if (fs.lstatSync(cursor, { throwIfNoEntry: false })?.isSymbolicLink())
         throw Error("Refusing symlink");
     }
-    const status = !has(path)
+    let status = !has(path)
       ? "missing"
       : fs.readFileSync(cursor, "utf8") === source
         ? "same"
         : "modified";
-    changes.push({ path, status });
+    if (status === "missing") writes.push({ target: cursor, content: source });
+    if (status === "modified" && canMerge && !file.includes("LICENSE")) {
+      const before = fs.readFileSync(cursor, "utf8");
+      const content =
+        file === receipt ? source : reconcile(previous[file], before, source);
+      if (content !== null) {
+        status = content === before ? "preserved" : "merged";
+        if (status === "merged")
+          writes.push({ target: cursor, before, content });
+      }
+    }
+    changes.push({ path, status, bytes: Buffer.byteLength(source) });
     if (status === "modified") conflicts.push(path);
   }
   const args = [
     manager === "npm" ? "install" : "add",
-    manager === "npm" ? "--save-exact" : "--exact",
+    ["npm", "pnpm"].includes(manager) ? "--save-exact" : "--exact",
     ...install,
   ];
   if (apply) {
@@ -164,18 +178,14 @@ export function resolveItem(p, item, dir, apply = false, overrides = {}) {
     if (install.length) {
       const r = spawnSync(manager, args, { cwd: root, encoding: "utf8" });
       if (r.status !== 0)
-        throw Error(r.stderr || "Package installation failed");
-    }
-    for (const { path, status } of changes)
-      if (status === "missing") {
-        const target = resolve(root, path);
-        fs.mkdirSync(dirname(target), { recursive: true });
-        fs.writeFileSync(
-          target,
-          files[path.slice(("components/forge/" + id + "/").length)],
-          { flag: "wx" },
+        throw Error(
+          r.stderr ||
+            r.stdout ||
+            r.error?.message ||
+            "Package installation failed",
         );
-      }
+    }
+    writeHost(writes);
   }
   return {
     id,
@@ -184,6 +194,7 @@ export function resolveItem(p, item, dir, apply = false, overrides = {}) {
     framework: deps.next ? "Next.js" : deps.astro ? "Astro" : "React",
     build: deps.vite ? "Vite" : undefined,
     tailwind: deps.tailwindcss,
+    aliases,
     configuration,
     installed,
     clientBoundary: true,
@@ -193,7 +204,46 @@ export function resolveItem(p, item, dir, apply = false, overrides = {}) {
     required,
     peers: d.peers,
     install,
+    estimatedSourceBytes: changes.reduce((n, x) => n + x.bytes, 0),
     changes,
     conflicts,
   };
+}
+
+export function materialize(p, item, d, required = {}) {
+  let files = {};
+  if (p.registry) {
+    files["utils.ts"] = cn;
+    for (const [name, text] of Object.entries(d.files)) {
+      if (p.id === "shadcn" && item === "button" && name === "dialog.tsx")
+        continue;
+      const util = "./" + posix.relative(posix.dirname(name), "utils");
+      files[name] = text
+        .replaceAll('"cn"', '"./utils"')
+        .replaceAll('"@/lib/utils"', '"' + util + '"')
+        .replaceAll("@/registry/new-york-v4/ui/button", "./button")
+        .replaceAll("../shimmering-text", "./src/shimmering-text");
+    }
+    if (item === "dialog") required["lucide-react"] = "1.94.0";
+  } else {
+    let symbol = p.symbol;
+    if (p.method === "icons") symbol = d.symbols[item];
+    let code =
+      "export { " +
+      symbol +
+      ' } from "' +
+      p.pkg +
+      (p.id === "autoanimate" ? "/react" : "") +
+      '"';
+    if (p.id === "motion")
+      code =
+        'import { motion, useReducedMotion } from "motion/react"; export function FadeUp({children}:{children: React.ReactNode}) {const reduce=useReducedMotion(); return <motion.div initial={reduce?false:{opacity:0,y:12}} animate={{opacity:1,y:0}}>{children}</motion.div>}';
+    if (p.id === "r3f")
+      code =
+        'import { Canvas } from "@react-three/fiber"; export function Cube(){return <Canvas><mesh rotation={[0.4,0.5,0]}><boxGeometry/><meshNormalMaterial/></mesh></Canvas>}';
+    files[item + ".tsx"] = '"use client";\n' + code + "\n";
+  }
+  files["LICENSE.txt"] = d.license;
+
+  return files;
 }

@@ -3,3 +3,7 @@ dist/
 playwright-report/
 test-results/
 public/theme-init.js
+public/previews/
+tooling/previews/components/
+.compat-*/
+public/upstream-status.json

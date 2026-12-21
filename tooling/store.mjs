@@ -23,6 +23,23 @@ function write(file, text) {
   fs.writeFileSync(tmp, text, { flag: "wx" });
   fs.renameSync(tmp, dest);
 }
+const journal = resolve(root, "registry/.sync-transaction");
+function recover() {
+  if (!fs.existsSync(journal)) return;
+  const { pid, old, previous } = JSON.parse(read(journal));
+  if (pid !== process.pid) {
+    try {
+      process.kill(pid, 0);
+      throw Error("Synchronization already in progress");
+    } catch (e) {
+      if (e.code !== "ESRCH") throw e;
+    }
+  }
+  if (hash(read(lockPath)) === old && previous !== null)
+    write("SOURCES.md", previous);
+  fs.unlinkSync(journal);
+}
+recover();
 const path = (p, key) => "registry/indexes/" + p.id + "-" + key + ".json";
 export function load(p, key = lock[p.id].key) {
   validate("pin", lock[p.id]);
@@ -88,7 +105,7 @@ export async function sync(
       !p.items.every((x) => d.items.includes(x))
     )
       throw Error("Invalid catalog " + p.id);
-    if (old && load(p).license !== d.license)
+    if (old && (load(p).spdx !== d.spdx || load(p).license !== d.license))
       throw Error("License changed " + p.id);
     const raw = JSON.stringify(d, null, 2) + "\n",
       key = hash(raw);
@@ -102,6 +119,17 @@ export async function sync(
       breaking: p.registry
         ? "review source"
         : !!old && semver.major(old.version) !== semver.major(d.version),
+      dependencies: {
+        before: old ? load(p).dependencies : {},
+        after: d.dependencies,
+      },
+      files: [
+        ...new Set([
+          ...Object.keys(old ? load(p).files : {}),
+          ...Object.keys(d.files),
+        ]),
+      ].filter((f) => !old || load(p).files[f] !== d.files[f]),
+      license: d.spdx,
       release: "https://github.com/" + p.repo + "/releases",
     });
     next[p.id] = {
@@ -116,10 +144,38 @@ export async function sync(
     });
   }
   if (apply && pending.length) {
-    for (const stage of pending) stage();
-    Object.assign(lock, next);
-    write("SOURCES.md", sources());
-    write(lockPath, JSON.stringify(next, null, 2) + "\n");
+    const prior = { ...lock };
+    const priorText = read(lockPath);
+    if (JSON.stringify(JSON.parse(priorText)) !== JSON.stringify(prior))
+      throw Error("Lock changed during sync");
+    const previous = fs.existsSync(resolve(root, "SOURCES.md"))
+      ? read("SOURCES.md")
+      : null;
+    const staging = fs.mkdtempSync(resolve(root, "registry/.stage-"));
+    try {
+      const marker = resolve(staging, "journal");
+      fs.writeFileSync(
+        marker,
+        JSON.stringify({ pid: process.pid, old: hash(priorText), previous }),
+      );
+      fs.linkSync(marker, journal);
+      try {
+        if (read(lockPath) !== priorText)
+          throw Error("Lock changed during sync");
+        for (const stage of pending) stage();
+        Object.assign(lock, next);
+        write("SOURCES.md", sources());
+        write(lockPath, JSON.stringify(next, null, 2) + "\n");
+      } catch (error) {
+        for (const key of Object.keys(lock)) delete lock[key];
+        Object.assign(lock, prior);
+        recover();
+        throw error;
+      }
+      fs.unlinkSync(journal);
+    } finally {
+      fs.rmSync(staging, { recursive: true, force: true });
+    }
   }
   return report;
 }

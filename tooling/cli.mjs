@@ -18,6 +18,7 @@ const {
   allowPositionals: true,
   options: {
     framework: { type: "string" },
+    merge: { type: "boolean" },
     json: { type: "boolean" },
     check: { type: "boolean" },
     "dry-run": { type: "boolean" },
@@ -26,6 +27,8 @@ const {
 });
 const { framework = "vanilla", dir } = opts;
 async function run() {
+  if (opts.merge && (!term.includes("/") || cmd !== "add"))
+    throw Error("Use --merge with a provider add");
   if (
     !extra.length &&
     ([

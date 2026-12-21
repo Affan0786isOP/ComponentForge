@@ -1,5 +1,7 @@
-﻿import { providers, lock, load, sources, sync, read } from "./store.mjs";
-import { resolveItem } from "./resolve.mjs";
+import {fileURLToPath} from 'node:url'
+import { adapter } from "./provider.mjs";
+import { providers, lock, load, sources, sync, read } from "./store.mjs";
+
 import fs from "node:fs";
 import { resolve } from "node:path";
 export async function command(cmd, term, opts, entries) {
@@ -17,12 +19,7 @@ export async function command(cmd, term, opts, entries) {
   if (cmd === "sources") return sources();
   if (cmd === "doctor") {
     if (sources() !== read("SOURCES.md")) throw Error("Stale sources");
-    for (const x of providers)
-      if (
-        read("licenses/" + x.id + ".txt") !==
-        load(x).license.replaceAll("\r\n", "\n")
-      )
-        throw Error("License mismatch " + x.id);
+    for (const x of providers) adapter(x).validate();
     return { verified: providers.length };
   }
   if (cmd === "search" || cmd === "list") {
@@ -40,47 +37,38 @@ export async function command(cmd, term, opts, entries) {
             .map((m) => ({ id: m.name, version: m.version, status: m.status }));
     return local.concat(
       (cmd === "list" && term ? [p] : providers).flatMap((x) =>
-        load(x)
-          .items.filter(
-            (i) =>
-              cmd === "list" ||
-              term
-                .toLowerCase()
-                .split(/\s+/)
-                .every((t) =>
-                  [x.id, i, x.category, x.id === "bklit" ? "animated" : ""]
-                    .join(" ")
-                    .includes(t),
-                ),
-          )
-          .map((i) => ({
-            id: x.id + "/" + i,
-            category: x.category,
-            version: lock[x.id].version,
-          })),
+        adapter(x).search(cmd === "list" ? "" : term),
       ),
     );
   }
   if (rest.length || (term && !p)) throw Error("Unknown provider");
   if (["sync", "outdated", "rollback"].includes(cmd)) {
     if (item || (cmd === "rollback" && !p)) throw Error("Specify provider");
-    return sync(
+    const changes=await sync(
       p ? [p] : providers,
       cmd !== "outdated" && !opts.check,
       cmd === "rollback",
     );
+    if(cmd==='outdated'&&!p){
+    const file=fileURLToPath(new URL('../public/upstream-status.json',import.meta.url))
+    fs.mkdirSync(fileURLToPath(new URL('../public/',import.meta.url)),{recursive:true})
+    const tmp=file+'.'+crypto.randomUUID()
+    fs.writeFileSync(tmp,JSON.stringify({checked:new Date().toISOString(),versions:Object.fromEntries(providers.map(x=>[x.id,lock[x.id].version])),changes}))
+    fs.renameSync(tmp,file)
+    }
+    return changes
   }
   if (!p || !item || !["info", "diff", "check", "add"].includes(cmd))
     throw Error("Unknown command or item");
   if (opts.framework && opts.framework !== "react")
     throw Error("React required");
   const config = resolve(opts.dir, "componentforge.json");
-  const plan = resolveItem(
-    p,
+  const plan = adapter(p).resolve(
     item,
     opts.dir,
     cmd === "add" && !opts["dry-run"],
     fs.existsSync(config) ? JSON.parse(fs.readFileSync(config)) : {},
+    opts.merge,
   );
   if (
     ["diff", "check"].includes(cmd) &&

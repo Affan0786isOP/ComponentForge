@@ -1,7 +1,11 @@
-﻿import { useState, useEffect } from "react";
+import Sandbox from "./Sandbox";
+import { useState, useEffect } from "react";
 import providers from "../../registry/providers.json";
 import pins from "../../registry/upstream.lock.json";
+type UpdateReport={checked:string,versions:Record<string,string>,changes:{id:string,to:string}[]}
 type Snapshot = {
+spdx:string;
+  symbols?: Record<string, string>;
   items: string[];
   files: Record<string, string>;
   dependencies: Record<string, string>;
@@ -17,11 +21,14 @@ export default function Explorer() {
   );
   const [query, search] = useState(initial[1] || "");
   const [category, filter] = useState("");
-  const [data, set] = useState<Snapshot>();
+  const [report,status]=useState<UpdateReport>()
+useEffect(()=>{fetch('/upstream-status.json').then(r=>r.json()).then(d=>{if(d.versions&&Array.isArray(d.changes))status(d)}).catch(()=>{})},[])
+const [data, set] = useState<Snapshot>();
   const [offset, scroll] = useState(0);
   const [message, announce] = useState("");
   const provider = providers.find((p) => p.id === id)!;
-  const pin = pins[id as keyof typeof pins];
+  const update=report?.changes.find(c=>c.id===id)
+const pin = pins[id as keyof typeof pins];
   useEffect(() => {
     let active = true;
     set(undefined);
@@ -38,6 +45,7 @@ export default function Explorer() {
   }, [id, pin]);
   const items =
     data?.items.filter((i) => i.includes(query.trim().toLowerCase())) || [];
+  const selected = items.find((x) => x === query) || items[0];
   const start = Math.max(0, Math.floor(offset / 44) - 2);
   async function copy(value: string) {
     try {
@@ -94,13 +102,25 @@ export default function Explorer() {
       </div>
       <p>
         <a href={provider.docs}>{provider.repo}</a> · React · pinned{" "}
-        {pin.version.slice(0, 12)} · {pin.date}
+        {pin.version.slice(0, 12)} · {pin.date} · <a href={'https://github.com/'+provider.repo}>{id==='lucide'?'ISC and MIT':data?.spdx}</a>
+<br/>{report?.versions[id]===pin.version?(update?'Update available '+update.to.slice(0,12):'Current')+' · checked '+report.checked.slice(0,10):'Run cf outdated to check for updates'}
       </p>
       <p>
         {Object.keys({ ...provider.requires, ...data?.dependencies }).join(
           " · ",
         )}
       </p>
+      {data && selected && (
+        <Sandbox
+          key={"preview/" + id + "/" + selected}
+          id={id}
+          item={selected}
+          version={pin.key}
+          example={provider.method === "icons" ? provider.items[0] : selected}
+          icon={data.symbols?.[selected]}
+        />
+      )}
+      {data&&selected&&!provider.registry&&<button onClick={()=>copy('export { '+(data.symbols?.[selected]||provider.symbol)+' } from "'+provider.pkg+(id==='autoanimate'?'/react':'')+'"')} hidden={provider.method==='preset'}>Copy import</button>}
       <div aria-live="polite">{message}</div>
       <div
         key={id + query}

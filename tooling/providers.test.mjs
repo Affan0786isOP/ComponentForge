@@ -1,4 +1,4 @@
-﻿import { test } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
 import { providers, load, lock, read, sources, sync } from "./store.mjs";
 import { resolveItem } from "./resolve.mjs";
@@ -140,4 +140,79 @@ test("restore a verified snapshot and reject a corrupted rollback target", async
   );
   await assert.rejects(store.sync([p], true, true), /Integrity/);
   assert.equal(store.read("registry/upstream.lock.json"), pin);
+});
+
+import { reconcile } from "./merge.mjs";
+import { candidate, hash } from "./fetch.mjs";
+import { adapter } from "./provider.mjs";
+test("three-way updates combine independent changes and refuse overlaps", () => {
+  assert.equal(reconcile("a\nb\nc", "mine\nb\nc", "a\nb\nnew"), "mine\nb\nnew");
+  assert.equal(reconcile("a", "mine", "other"), null);
+  assert.equal(reconcile(undefined, "mine", "new"), null);
+});
+test("all provider adapters expose verified catalog entries", () => {
+  for (const p of providers) {
+    const a = adapter(p);
+    assert.equal(a.validate(), true);
+    assert.ok(
+      a.search(p.items[0]).some((x) => x.id === p.id + "/" + p.items[0]),
+    );
+  }
+});
+test("reject registry scripts, malformed responses and invalid archives", async (t) => {
+  const real = global.fetch;
+  const auth = process.env.CF_USE_GH;
+  delete process.env.CF_USE_GH;
+  t.after(() => {
+    global.fetch = real;
+    if (auth) process.env.CF_USE_GH = auth;
+  });
+  let value;
+  global.fetch = async (url) =>
+    url.includes("github.com")
+      ? Response.json({ content: "bGlj", license: { spdx_id: "MIT" } })
+      : url.endsWith(".tgz")
+        ? new Response("tampered")
+        : Response.json(value);
+  for (const extra of [
+    { scripts: ["install"] },
+    { files: [] },
+    { files: [{ path: "a.ts", content: 'eval("x")' }] },
+    { name: "wrong" },
+  ]) {
+    value = {
+      name: "button",
+      files: [{ path: "a.ts", content: "export {}" }],
+      ...extra,
+    };
+    await assert.rejects(candidate(providers[0]));
+  }
+  value = {
+    version: "1.0.0",
+    name: "lucide-react",
+    dist: { tarball: "https://registry.npmjs.org/pkg.tgz", integrity: "wrong" },
+  };
+  await assert.rejects(candidate(providers[1]), /integrity/);
+  value.deprecated = true;
+  await assert.rejects(candidate(providers[1]));
+});
+test("interrupted publication restores sources from the previous verified lock", async (t) => {
+  const dir = fs.mkdtempSync(".cf-rollback-");
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.cpSync("registry", join(dir, "registry"), { recursive: true });
+  fs.mkdirSync(join(dir, "tooling"));
+  for (const file of ["store.mjs", "fetch.mjs", "validate.mjs"])
+    fs.copyFileSync(join("tooling", file), join(dir, "tooling", file));
+  fs.writeFileSync(
+    join(dir, "registry/.sync-transaction"),
+    JSON.stringify({
+      pid: 99999999,
+      old: hash(read("registry/upstream.lock.json")),
+      previous: sources(),
+    }),
+  );
+  fs.writeFileSync(join(dir, "SOURCES.md"), "incomplete");
+  const store = await import("../" + dir + "/tooling/store.mjs");
+  assert.equal(store.read("SOURCES.md"), sources());
+  assert.ok(!fs.existsSync(join(dir, "registry/.sync-transaction")));
 });

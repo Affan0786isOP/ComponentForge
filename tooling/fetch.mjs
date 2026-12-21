@@ -1,4 +1,4 @@
-﻿import { execFileSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { entries } from "tar";
 import semver from "semver";
@@ -8,10 +8,19 @@ async function get(url, raw = false) {
   for (let i = 0; i < 3; i++)
     try {
       const r = await fetch(url, { signal: AbortSignal.timeout(45000) });
+      if (r.status === 429 || r.status === 403) {
+        const seconds = Number(r.headers.get("retry-after") || 0);
+        if (seconds > 30)
+          throw Object.assign(Error("Rate limited until retry window " + url), {
+            stop: true,
+          });
+        if (seconds)
+          await new Promise((done) => setTimeout(done, 1000 * seconds));
+      }
       if (!r.ok) throw Error(url + " " + r.status);
       return raw ? Buffer.from(await r.arrayBuffer()) : await r.json();
     } catch (e) {
-      if (i === 2) throw e;
+      if (i === 2 || e.stop) throw e;
       await new Promise((done) => setTimeout(done, 1000 * 2 ** i));
     }
 }
@@ -41,7 +50,17 @@ export async function candidate(p) {
       if (!/^(?:[\w-]+\/)*[a-z0-9-]+$/.test(name) || seen.size > 60)
         throw Error(name);
       const r = await get(p.registry + name + ".json");
-      if (r.name !== name || !r.files?.length || r.scripts)
+      if (
+        r.name !== name ||
+        !Array.isArray(r.files) ||
+        !r.files.length ||
+        r.scripts ||
+        r.postinstall ||
+        r.command ||
+        r.commands ||
+        r.install ||
+        r.installScript
+      )
         throw Error("Invalid registry " + name);
       for (const { path, content } of r.files) {
         const file =
@@ -50,7 +69,11 @@ export async function candidate(p) {
             : path.split("/").pop();
         if (
           !/^(?:[\w-]+\/)*(?:[\w-]+\.tsx?|LICENSE-[\w-]+)$/.test(file) ||
+          typeof content !== "string" ||
           !content ||
+          /\b(?:eval|Function)\s*\(|(?:node:)?child_process|document\.cookie|\bimport\s*\(\s*["']https?:/.test(
+            content,
+          ) ||
           (data.files[file] && data.files[file] !== content)
         )
           throw Error(path);
@@ -70,6 +93,8 @@ export async function candidate(p) {
       m.name !== p.pkg
     )
       throw Error(p.pkg);
+    if (new URL(m.dist.tarball).origin !== "https://registry.npmjs.org")
+      throw Error("Unexpected archive origin");
     const bytes = await get(m.dist.tarball, true);
     if (
       "sha512-" + createHash("sha512").update(bytes).digest("base64") !==
