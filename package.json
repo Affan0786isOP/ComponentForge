@@ -2,7 +2,9 @@
   "name": "componentforge",
   "description": "ComponentForge component validation workspace",
   "scripts": {
-    "check": "node tooling/registry.mjs && tsc --noEmit && node --test tooling/*.test.mjs",
+    "check": "node tooling/registry.mjs && npm run navigation:check && tsc --noEmit && node --test tooling/*.test.mjs",
+    "navigation": "node tooling/navigation/build.mjs --write",
+    "navigation:check": "node tooling/navigation/build.mjs",
     "test": "playwright test",
     "dev": "vite --host 127.0.0.1 --port 4173 --strictPort",
     "build": "vite build",

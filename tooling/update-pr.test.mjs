@@ -29,6 +29,14 @@ for (const count of [0, 1, 2])
     }
     assert.equal(prepareUpdate(report, run), count ? "updated" : "created");
     assert.ok(!calls.flat().includes("merge"));
+    const stage = calls.find(([cmd, op]) => cmd === "git" && op === "add");
+    for (const path of [
+      "SOURCES.md",
+      "ROUTING.md",
+      "navigation",
+      "distribution",
+    ])
+      assert.ok(stage.includes(path));
     assert.deepEqual(calls.at(-1).slice(0, 3), [
       "gh",
       "pr",

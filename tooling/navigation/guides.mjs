@@ -183,15 +183,19 @@ ${m.source}. Preserve notices and any local edits. See the [manifest](../../comp
 `;
 }
 
-export function* guides(approvals = approved) {
+export function* guides({
+  approvals = approved,
+  pins = lock,
+  snapshot = load,
+} = {}) {
   const index = [];
   for (const m of registry) {
     if (["reference", "deprecated"].includes(m.status)) continue;
     yield ["navigation/components/" + m.name + ".md", originalGuide(m)];
   }
   for (const p of providers) {
-    const pin = lock[p.id];
-    const d = load(p);
+    const pin = pins[p.id];
+    const d = snapshot(p);
     const reviewed = pin.key === approvals[p.id];
     if (pin.version !== d.version) throw Error("Pin mismatch " + p.id);
     if (
