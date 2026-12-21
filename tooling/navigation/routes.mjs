@@ -1,5 +1,3 @@
-import { providers } from "../store.mjs";
-
 // Reviewed choices for Markdown navigation. CLI phrase matching is independent.
 export const names = {
   shadcn: "shadcn",
@@ -49,25 +47,24 @@ export const routes = [
 function provider(id) {
   if (!id) return "—";
   if (id === "originals")
-    return "[ComponentForge originals](README.md#catalog)";
-  const p = providers.find((p) => p.id === id);
-  return `[${names[id]}](SOURCES.md#${p.repo.toLowerCase().replace("/", "")})`;
+    return "[ComponentForge](navigation/categories/originals.md)";
+  return `[${names[id]}](navigation/providers/${id}.md)`;
 }
 
 export function routing() {
   const rows = routes.map(
     ([category, intent, primary, alternative]) =>
-      `| ${intent} | ${provider(primary)} | ${primary === "originals" ? "Relevant provider" : provider(alternative)} |`,
+      `| [${intent}](navigation/categories/${category}.md) | ${provider(primary)} | ${primary === "originals" ? "Relevant provider" : provider(alternative)} |`,
   );
   return `# ComponentForge routing
 
 Follow one path. GitHub or an offline checkout is sufficient. Reuse discoveries throughout the task.
 
-**Known ID** — Skip discovery. For originals open \`components/ID/README.md\`. For integrations check the [available examples](docs/v2.md#provider-reference). Icons use lowercase kebab case.
+**Known ID** — Open \`navigation/components/ID.md\` directly, e.g. [shadcn/button](navigation/components/shadcn/button.md). For icons use lowercase kebab case. Known provider? Skip categories.
 
 ## Choose by intent
 
-Honor explicit requirements first, then reuse compatible host UI, originals, a provider integration, an adaptation or custom code, in that order. Provider links give provenance. Capabilities can exceed this catalog. Both chart entries are line charts. Positioning alone cannot supply a tooltip.
+Honor explicit requirements, then prefer compatible host UI, originals, a provider integration, adaptation and finally custom code. Only listed entries are available. Both chart entries are line charts. Positioning alone cannot supply a tooltip.
 
 | Need | Primary | Alternative |
 | --- | --- | --- |
