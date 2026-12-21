@@ -96,6 +96,7 @@ export async function sync(
     pending = [];
   for (const p of selected) {
     const old = lock[p.id];
+    const baseline = old ? load(p) : null;
     const d = rollback ? load(p, old.previous || "missing") : await fetcher(p);
     validate("snapshot", d);
     if (
@@ -105,7 +106,7 @@ export async function sync(
       !p.items.every((x) => d.items.includes(x))
     )
       throw Error("Invalid catalog " + p.id);
-    if (old && (load(p).spdx !== d.spdx || load(p).license !== d.license))
+    if (old && (baseline.spdx !== d.spdx || baseline.license !== d.license))
       throw Error("License changed " + p.id);
     const raw = JSON.stringify(d, null, 2) + "\n",
       key = hash(raw);
@@ -120,15 +121,15 @@ export async function sync(
         ? "review source"
         : !!old && semver.major(old.version) !== semver.major(d.version),
       dependencies: {
-        before: old ? load(p).dependencies : {},
+        before: old ? baseline.dependencies : {},
         after: d.dependencies,
       },
       files: [
         ...new Set([
-          ...Object.keys(old ? load(p).files : {}),
+          ...Object.keys(old ? baseline.files : {}),
           ...Object.keys(d.files),
         ]),
-      ].filter((f) => !old || load(p).files[f] !== d.files[f]),
+      ].filter((f) => !old || baseline.files[f] !== d.files[f]),
       license: d.spdx,
       release: "https://github.com/" + p.repo + "/releases",
     });

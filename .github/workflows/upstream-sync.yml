@@ -1,4 +1,4 @@
-﻿name: Prepare provider PR
+name: Prepare provider PR
 on:
   workflow_dispatch:
     inputs:
@@ -34,19 +34,6 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet registry/upstream.lock.json && exit 0
-          branch="upstream/$PROVIDER"
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git switch -c "$branch"
-          git add registry licenses SOURCES.md
-          git commit -m "chore(upstream): sync $PROVIDER"
-          git fetch origin "refs/heads/$branch:refs/remotes/origin/$branch" || true
-          git push --force-with-lease origin "$branch"
-          echo "License unchanged. Check, build and React fixture passed. Review source and dependency changes in Files changed." >> "$RUNNER_TEMP/report"
-          if gh pr view "$branch" --json state -q .state | grep -qx OPEN; then
-            gh pr edit "$branch" --body-file "$RUNNER_TEMP/report"
-          else
-            gh pr create --head "$branch" --title "chore(upstream): sync $PROVIDER" --body-file "$RUNNER_TEMP/report"
-          fi
-
+          node tooling/update-pr.mjs "$RUNNER_TEMP/report"

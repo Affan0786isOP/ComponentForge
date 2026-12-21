@@ -173,21 +173,7 @@ export function resolveItem(
     ["npm", "pnpm"].includes(manager) ? "--save-exact" : "--exact",
     ...install,
   ];
-  if (apply) {
-    if (conflicts.length) throw Error(conflicts.join(", "));
-    if (install.length) {
-      const r = spawnSync(manager, args, { cwd: root, encoding: "utf8" });
-      if (r.status !== 0)
-        throw Error(
-          r.stderr ||
-            r.stdout ||
-            r.error?.message ||
-            "Package installation failed",
-        );
-    }
-    writeHost(writes);
-  }
-  return {
+  const result = validate("installation", {
     id,
     version: d.version,
     manager,
@@ -207,7 +193,22 @@ export function resolveItem(
     estimatedSourceBytes: changes.reduce((n, x) => n + x.bytes, 0),
     changes,
     conflicts,
-  };
+  });
+  if (apply) {
+    if (conflicts.length) throw Error(conflicts.join(", "));
+    if (install.length) {
+      const r = spawnSync(manager, args, { cwd: root, encoding: "utf8" });
+      if (r.status !== 0)
+        throw Error(
+          r.stderr ||
+            r.stdout ||
+            r.error?.message ||
+            "Package installation failed",
+        );
+    }
+    writeHost(writes);
+  }
+  return result;
 }
 
 export function materialize(p, item, d, required = {}) {

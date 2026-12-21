@@ -1,4 +1,4 @@
-import {fileURLToPath} from 'node:url'
+import { fileURLToPath } from "node:url";
 import { adapter } from "./provider.mjs";
 import { providers, lock, load, sources, sync, read } from "./store.mjs";
 
@@ -16,7 +16,15 @@ export async function command(cmd, term, opts, entries) {
     version: lock[x.id].version,
   }));
   if (cmd === "providers") return compact;
-  if (cmd === "sources") return sources();
+  if (cmd === "sources") {
+    const doc = sources();
+    if (opts.write)
+      fs.writeFileSync(
+        fileURLToPath(new URL("../SOURCES.md", import.meta.url)),
+        doc,
+      );
+    return doc;
+  }
   if (cmd === "doctor") {
     if (sources() !== read("SOURCES.md")) throw Error("Stale sources");
     for (const x of providers) adapter(x).validate();
@@ -44,19 +52,32 @@ export async function command(cmd, term, opts, entries) {
   if (rest.length || (term && !p)) throw Error("Unknown provider");
   if (["sync", "outdated", "rollback"].includes(cmd)) {
     if (item || (cmd === "rollback" && !p)) throw Error("Specify provider");
-    const changes=await sync(
+    const changes = await sync(
       p ? [p] : providers,
       cmd !== "outdated" && !opts.check,
       cmd === "rollback",
     );
-    if(cmd==='outdated'&&!p){
-    const file=fileURLToPath(new URL('../public/upstream-status.json',import.meta.url))
-    fs.mkdirSync(fileURLToPath(new URL('../public/',import.meta.url)),{recursive:true})
-    const tmp=file+'.'+crypto.randomUUID()
-    fs.writeFileSync(tmp,JSON.stringify({checked:new Date().toISOString(),versions:Object.fromEntries(providers.map(x=>[x.id,lock[x.id].version])),changes}))
-    fs.renameSync(tmp,file)
+    if (cmd === "outdated" && !p) {
+      const file = fileURLToPath(
+        new URL("../public/upstream-status.json", import.meta.url),
+      );
+      fs.mkdirSync(fileURLToPath(new URL("../public/", import.meta.url)), {
+        recursive: true,
+      });
+      const tmp = file + "." + crypto.randomUUID();
+      fs.writeFileSync(
+        tmp,
+        JSON.stringify({
+          checked: new Date().toISOString(),
+          versions: Object.fromEntries(
+            providers.map((x) => [x.id, lock[x.id].version]),
+          ),
+          changes,
+        }),
+      );
+      fs.renameSync(tmp, file);
     }
-    return changes
+    return changes;
   }
   if (!p || !item || !["info", "diff", "check", "add"].includes(cmd))
     throw Error("Unknown command or item");

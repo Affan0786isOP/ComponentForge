@@ -19,6 +19,7 @@ const {
   options: {
     framework: { type: "string" },
     merge: { type: "boolean" },
+    write: { type: "boolean" },
     json: { type: "boolean" },
     check: { type: "boolean" },
     "dry-run": { type: "boolean" },
@@ -27,6 +28,10 @@ const {
 });
 const { framework = "vanilla", dir } = opts;
 async function run() {
+  if (opts.write && cmd !== "sources") throw Error("Use --write with sources");
+  if (opts["dry-run"] && cmd !== "add")
+    throw Error("Dry run is for add. Use sync --check to inspect updates.");
+  if (opts.check && cmd !== "sync") throw Error("Use --check with sync");
   if (opts.merge && (!term.includes("/") || cmd !== "add"))
     throw Error("Use --merge with a provider add");
   if (

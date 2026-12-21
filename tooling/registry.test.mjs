@@ -8,14 +8,14 @@ import {
   writeFileSync,
   readFileSync,
 } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { resolve, join, basename } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 test('scaffold, provenance, promotion and index drift', (t) => {
   const cwd = mkdtempSync(join(tmpdir(), 'cf-schema-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   for (const d of ['components', 'tooling', 'registry'])
-    cpSync(d, join(cwd, d), { recursive: true });
+    cpSync(d, join(cwd, d), { recursive: true, filter: (file) => basename(file) !== 'node_modules' });
   symlinkSync(resolve('node_modules'), join(cwd, 'node_modules'), 'junction');
   const run = (...args) =>
     spawnSync(process.execPath, args, { cwd, encoding: 'utf8' });

@@ -216,3 +216,53 @@ test("interrupted publication restores sources from the previous verified lock",
   assert.equal(store.read("SOURCES.md"), sources());
   assert.ok(!fs.existsSync(join(dir, "registry/.sync-transaction")));
 });
+
+test("provider refresh preserves a nonoverlapping host edit and rejects overlapping changes", async (t) => {
+  const dir = fs.mkdtempSync(".cf-rollback-");
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.cpSync("registry", join(dir, "registry"), { recursive: true });
+  fs.mkdirSync(join(dir, "tooling"));
+  for (const file of [
+    "store.mjs",
+    "fetch.mjs",
+    "validate.mjs",
+    "resolve.mjs",
+    "merge.mjs",
+  ])
+    fs.copyFileSync(join("tooling", file), join(dir, "tooling", file));
+  const store = await import("../" + dir + "/tooling/store.mjs");
+  const { resolveItem: install } = await import(
+    "../" + dir + "/tooling/resolve.mjs"
+  );
+  const p = store.providers.find((x) => x.id === "shadcn");
+  const host = fixture(t, p.requires);
+  install(p, "button", host, true);
+  const path = join(host, "components/forge/shadcn/button/button.tsx");
+  const before = fs.readFileSync(path, "utf8");
+  fs.writeFileSync(path, "// host edit\n" + before);
+  const revision = store.load(p);
+  revision.files["button.tsx"] += "\n// upstream edit";
+  revision.version = hash(JSON.stringify(revision.files));
+  await store.sync([p], true, false, () => revision);
+  assert.throws(() => install(p, "button", host, true));
+  const plan = install(p, "button", host, false, {}, true);
+  assert.ok(plan.changes.some((x) => x.status === "merged"));
+  assert.equal(fs.readFileSync(path, "utf8"), "// host edit\n" + before);
+  install(p, "button", host, true, {}, true);
+  assert.equal(
+    fs.readFileSync(path, "utf8"),
+    "// host edit\n" + before + "\n// upstream edit",
+  );
+  fs.writeFileSync(
+    path,
+    fs.readFileSync(path, "utf8").replace("// upstream edit", "// local line"),
+  );
+  revision.files["button.tsx"] = revision.files["button.tsx"].replace(
+    "// upstream edit",
+    "// revised upstream",
+  );
+  revision.version = hash(JSON.stringify(revision.files));
+  await store.sync([p], true, false, () => revision);
+  assert.throws(() => install(p, "button", host, true, {}, true));
+  assert.match(fs.readFileSync(path, "utf8"), /local line/);
+});
