@@ -2,34 +2,34 @@
 
 Follow one path. GitHub or an offline checkout is sufficient. Reuse discoveries throughout the task.
 
-**Known ID** — Skip discovery. For originals open `components/ID/README.md`. For integrations check the [available examples](docs/v2.md#provider-reference). Icons use lowercase kebab case.
+**Known ID** — Open `navigation/components/ID.md` directly, e.g. [shadcn/button](navigation/components/shadcn/button.md). For icons use lowercase kebab case. Known provider? Skip categories.
 
 ## Choose by intent
 
-Honor explicit requirements first, then reuse compatible host UI, originals, a provider integration, an adaptation or custom code, in that order. Provider links give provenance. Capabilities can exceed this catalog. Both chart entries are line charts. Positioning alone cannot supply a tooltip.
+Honor explicit requirements, then prefer compatible host UI, originals, a provider integration, adaptation and finally custom code. Only listed entries are available. Both chart entries are line charts. Positioning alone cannot supply a tooltip.
 
 | Need | Primary | Alternative |
 | --- | --- | --- |
-| Standard controls | [shadcn](SOURCES.md#shadcn-uiui) | [React Aria](SOURCES.md#adobereact-spectrum) |
-| Accessible controls | [React Aria](SOURCES.md#adobereact-spectrum) | [Radix](SOURCES.md#radix-uiprimitives) |
-| Dialogs and overlays | [shadcn](SOURCES.md#shadcn-uiui) | [Radix](SOURCES.md#radix-uiprimitives) |
-| Custom positioning | [Floating UI](SOURCES.md#floating-uifloating-ui) | — |
-| Standard icons | [Lucide](SOURCES.md#lucide-iconslucide) | [Phosphor](SOURCES.md#phosphor-iconsreact) |
-| Multi-weight icons | [Phosphor](SOURCES.md#phosphor-iconsreact) | [Lucide](SOURCES.md#lucide-iconslucide) |
-| Animations | [Motion](SOURCES.md#motiondivisionmotion) | [AutoAnimate](SOURCES.md#formkitauto-animate) |
-| Automatic layout transitions | [AutoAnimate](SOURCES.md#formkitauto-animate) | [Motion](SOURCES.md#motiondivisionmotion) |
-| Creative effects | [Magic UI](SOURCES.md#magicuidesignmagicui) | [Motion](SOURCES.md#motiondivisionmotion) |
-| Animated charts | [Bklit UI](SOURCES.md#bklitbklit-ui) | [Recharts](SOURCES.md#rechartsrecharts) |
-| Conventional charts | [Recharts](SOURCES.md#rechartsrecharts) | [Bklit UI](SOURCES.md#bklitbklit-ui) |
-| Advanced tables | [TanStack Table](SOURCES.md#tanstacktable) | — |
-| Virtualized lists | [TanStack Virtual](SOURCES.md#tanstackvirtual) | — |
-| Carousels | [Embla](SOURCES.md#davidjerlekeembla-carousel) | — |
-| Drag and drop | [dnd kit](SOURCES.md#claudericdnd-kit) | — |
-| Notifications | [Sonner](SOURCES.md#emilkowalskisonner) | — |
-| Forms | [React Hook Form](SOURCES.md#react-hook-formreact-hook-form) | — |
-| Resizable layouts | [React Resizable Panels](SOURCES.md#bvaughnreact-resizable-panels) | — |
-| Interactive 3D | [React Three Fiber](SOURCES.md#pmndrsreact-three-fiber) | — |
-| Custom implementations | [ComponentForge originals](README.md#catalog) | Relevant provider |
+| [Standard controls](navigation/categories/controls.md) | [shadcn](navigation/providers/shadcn.md) | [React Aria](navigation/providers/react-aria.md) |
+| [Accessible controls](navigation/categories/accessibility.md) | [React Aria](navigation/providers/react-aria.md) | [Radix](navigation/providers/radix.md) |
+| [Dialogs and overlays](navigation/categories/overlays.md) | [shadcn](navigation/providers/shadcn.md) | [Radix](navigation/providers/radix.md) |
+| [Custom positioning](navigation/categories/overlays.md) | [Floating UI](navigation/providers/floating.md) | — |
+| [Standard icons](navigation/categories/icons.md) | [Lucide](navigation/providers/lucide.md) | [Phosphor](navigation/providers/phosphor.md) |
+| [Multi-weight icons](navigation/categories/icons.md) | [Phosphor](navigation/providers/phosphor.md) | [Lucide](navigation/providers/lucide.md) |
+| [Animations](navigation/categories/animations.md) | [Motion](navigation/providers/motion.md) | [AutoAnimate](navigation/providers/autoanimate.md) |
+| [Automatic layout transitions](navigation/categories/animations.md) | [AutoAnimate](navigation/providers/autoanimate.md) | [Motion](navigation/providers/motion.md) |
+| [Creative effects](navigation/categories/creative-effects.md) | [Magic UI](navigation/providers/magicui.md) | [Motion](navigation/providers/motion.md) |
+| [Animated charts](navigation/categories/charts.md) | [Bklit UI](navigation/providers/bklit.md) | [Recharts](navigation/providers/recharts.md) |
+| [Conventional charts](navigation/categories/charts.md) | [Recharts](navigation/providers/recharts.md) | [Bklit UI](navigation/providers/bklit.md) |
+| [Advanced tables](navigation/categories/tables.md) | [TanStack Table](navigation/providers/tanstack-table.md) | — |
+| [Virtualized lists](navigation/categories/layouts.md) | [TanStack Virtual](navigation/providers/tanstack-virtual.md) | — |
+| [Carousels](navigation/categories/navigation.md) | [Embla](navigation/providers/embla.md) | — |
+| [Drag and drop](navigation/categories/interactions.md) | [dnd kit](navigation/providers/dndkit.md) | — |
+| [Notifications](navigation/categories/feedback.md) | [Sonner](navigation/providers/sonner.md) | — |
+| [Forms](navigation/categories/forms.md) | [React Hook Form](navigation/providers/rhf.md) | — |
+| [Resizable layouts](navigation/categories/layouts.md) | [React Resizable Panels](navigation/providers/panels.md) | — |
+| [Interactive 3D](navigation/categories/three-dimensional.md) | [React Three Fiber](navigation/providers/r3f.md) | — |
+| [Custom implementations](navigation/categories/originals.md) | [ComponentForge](navigation/categories/originals.md) | Relevant provider |
 
 ## Integrate
 
