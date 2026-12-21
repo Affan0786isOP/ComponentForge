@@ -1,0 +1,161 @@
+import { validate } from "./validate.mjs";
+import fs from "node:fs";
+import { resolve, dirname, posix } from "node:path";
+import semver from "semver";
+import { spawnSync } from "cross-spawn";
+import { load } from "./store.mjs";
+const cn =
+  'import { clsx, type ClassValue } from "clsx"; import { twMerge } from "tailwind-merge"; export function cn(...args:ClassValue[]){return twMerge(clsx(args))}\n';
+export function resolveItem(p, item, dir, apply = false, overrides = {}) {
+  validate("overrides", overrides);
+  const d = load(p);
+  if (!d.items.includes(item) || !/^[-a-z0-9]+$/.test(item))
+    throw Error("Unknown item");
+  const id = p.id + "/" + item;
+  const root = resolve(dir);
+  const has = (file) => fs.existsSync(resolve(root, file));
+  const manifest = has("package.json")
+    ? JSON.parse(fs.readFileSync(resolve(root, "package.json")))
+    : {};
+  const deps = { ...manifest.devDependencies, ...manifest.dependencies };
+  const manager =
+    manifest.packageManager?.split("@")[0] ||
+    Object.entries({
+      "pnpm-lock.yaml": "pnpm",
+      "yarn.lock": "yarn",
+      "bun.lock": "bun",
+      "bun.lockb": "bun",
+    }).find(([file]) => has(file))?.[1] ||
+    "npm";
+  if (!["npm", "yarn", "pnpm", "bun"].includes(manager))
+    throw Error("Unsupported manager");
+  const required = { ...d.dependencies, ...p.requires };
+  let files = {};
+  if (p.registry) {
+    files["utils.ts"] = cn;
+    for (const [name, text] of Object.entries(d.files)) {
+      if (p.id === "shadcn" && item === "button" && name === "dialog.tsx")
+        continue;
+      const util = "./" + posix.relative(posix.dirname(name), "utils");
+      files[name] = text
+        .replaceAll('"cn"', '"./utils"')
+        .replaceAll('"@/lib/utils"', '"' + util + '"')
+        .replaceAll("@/registry/new-york-v4/ui/button", "./button")
+        .replaceAll("../shimmering-text", "./src/shimmering-text");
+    }
+    if (item === "dialog") required["lucide-react"] = "1.94.0";
+  } else {
+    let symbol = p.symbol;
+    if (p.method === "icons") symbol = d.symbols[item];
+    let code =
+      "export { " +
+      symbol +
+      ' } from "' +
+      p.pkg +
+      (p.id === "autoanimate" ? "/react" : "") +
+      '"';
+    if (p.id === "motion")
+      code =
+        'import { motion, useReducedMotion } from "motion/react"; export function FadeUp({children}:{children: React.ReactNode}) {const reduce=useReducedMotion(); return <motion.div initial={reduce?false:{opacity:0,y:12}} animate={{opacity:1,y:0}}>{children}</motion.div>}';
+    if (p.id === "r3f")
+      code =
+        'import { Canvas } from "@react-three/fiber"; export function Cube(){return <Canvas><mesh rotation={[0.4,0.5,0]}><boxGeometry/><meshNormalMaterial/></mesh></Canvas>}';
+    files[item + ".tsx"] = '"use client";\n' + code + "\n";
+  }
+  files["LICENSE.txt"] = d.license;
+  for (const { file, find, replace } of overrides[id] || []) {
+    if (
+      !find ||
+      typeof replace !== "string" ||
+      files[file]?.split(find).length !== 2 ||
+      file.includes("LICENSE")
+    )
+      throw Error("Override conflict " + file);
+    files[file] = files[file].replace(find, () => replace);
+  }
+  const conflicts = [],
+    install = [];
+  if (
+    deps.react &&
+    (!semver.validRange(deps.react) || !semver.intersects(deps.react, ">=18"))
+  )
+    conflicts.push("React 18 or later required");
+  if (!deps.react) conflicts.push("React host required");
+  for (const [name, range] of Object.entries(d.peers)) {
+    if (!deps[name] && !required[name] && !d.optional[name]?.optional)
+      conflicts.push("Missing peer " + name);
+    if (
+      deps[name] &&
+      (!semver.validRange(deps[name]) || !semver.intersects(deps[name], range))
+    )
+      conflicts.push("Peer mismatch " + name);
+  }
+  for (const [name, version] of Object.entries(required)) {
+    if (!deps[name]) install.push(name + "@" + version);
+    else if (
+      !semver.validRange(deps[name]) ||
+      !semver.intersects(deps[name], "^" + version)
+    )
+      conflicts.push("Review " + name + " " + deps[name]);
+  }
+  if (required.motion && deps["framer-motion"] && !deps.motion)
+    conflicts.push("Review existing framer-motion runtime");
+  const changes = [];
+  for (const [file, source] of Object.entries(files)) {
+    if (!/^(?:[\w-]+\/)*[\w.-]+$/.test(file) || file.includes(".."))
+      throw Error("Invalid path");
+    const path = "components/forge/" + id + "/" + file;
+    let cursor = root;
+    for (const part of path.split("/")) {
+      cursor = resolve(cursor, part);
+      if (fs.lstatSync(cursor, { throwIfNoEntry: false })?.isSymbolicLink())
+        throw Error("Refusing symlink");
+    }
+    const status = !has(path)
+      ? "missing"
+      : fs.readFileSync(cursor, "utf8") === source
+        ? "same"
+        : "modified";
+    changes.push({ path, status });
+    if (status === "modified") conflicts.push(path);
+  }
+  const args = [
+    manager === "npm" ? "install" : "add",
+    manager === "npm" ? "--save-exact" : "--exact",
+    ...install,
+  ];
+  if (apply) {
+    if (conflicts.length) throw Error(conflicts.join(", "));
+    if (install.length) {
+      const r = spawnSync(manager, args, { cwd: root, encoding: "utf8" });
+      if (r.status !== 0)
+        throw Error(r.stderr || "Package installation failed");
+    }
+    for (const { path, status } of changes)
+      if (status === "missing") {
+        const target = resolve(root, path);
+        fs.mkdirSync(dirname(target), { recursive: true });
+        fs.writeFileSync(
+          target,
+          files[path.slice(("components/forge/" + id + "/").length)],
+          { flag: "wx" },
+        );
+      }
+  }
+  return {
+    id,
+    version: d.version,
+    manager,
+    framework: deps.next ? "Next.js" : deps.astro ? "Astro" : "React",
+    build: deps.vite ? "Vite" : undefined,
+    tailwind: deps.tailwindcss,
+    setup: p.registry
+      ? "Configure Tailwind and theme tokens. Use a client boundary."
+      : "React client component",
+    required,
+    peers: d.peers,
+    install,
+    changes,
+    conflicts,
+  };
+}

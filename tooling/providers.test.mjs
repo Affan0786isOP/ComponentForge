@@ -1,0 +1,110 @@
+﻿import { test } from "node:test";
+import assert from "node:assert/strict";
+import { providers, load, lock, read, sources, sync } from "./store.mjs";
+import { resolveItem } from "./resolve.mjs";
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+function fixture(t, deps = {}) {
+  const dir = fs.mkdtempSync(join(tmpdir(), "cf-test-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.writeFileSync(
+    join(dir, "package.json"),
+    JSON.stringify({
+      dependencies: { react: "19.3.1", "react-dom": "19.3.1", ...deps },
+    }),
+  );
+  return dir;
+}
+for (const p of providers)
+  test("provider " + p.id, async (t) => {
+    const data = load(p);
+    assert.equal(data.version, lock[p.id].version);
+    assert.equal(
+      data.license.replaceAll("\r\n", "\n"),
+      read("licenses/" + p.id + ".txt"),
+    );
+    assert.deepEqual(await sync([p], false, false, load), []);
+    const dir = fixture(t);
+    for (const item of p.items) {
+      const plan = resolveItem(p, item, dir);
+      assert.deepEqual(plan.conflicts, []);
+      assert.ok(plan.install.length);
+      assert.ok(!fs.existsSync(join(dir, "components")));
+      assert.throws(() => resolveItem(p, "../escape", dir));
+    }
+  });
+test("reject license drift and interruption before writes", async () => {
+  const before = read("registry/upstream.lock.json");
+  await assert.rejects(
+    sync(providers, true, false, (p) => ({ ...load(p), license: "changed" })),
+    /License/,
+  );
+  await assert.rejects(
+    sync(providers, true, false, (p) => {
+      if (p.id === "lucide") throw Error("interruption");
+      return { ...load(p), version: "new" };
+    }),
+    /interruption/,
+  );
+  assert.equal(read("registry/upstream.lock.json"), before);
+  assert.equal(read("SOURCES.md"), sources());
+});
+test("selective install, override conflicts and local edits", (t) => {
+  const p = providers.find((x) => x.id === "motion");
+  const dir = fixture(t, load(p).dependencies);
+  assert.throws(
+    () =>
+      resolveItem(p, "fade-up", dir, true, {
+        "motion/fade-up": [
+          { file: "fade-up.tsx", find: "absent", replace: "x" },
+        ],
+      }),
+    /Override/,
+  );
+  const plan = resolveItem(p, "fade-up", dir, true);
+  assert.deepEqual(plan.install, []);
+  const path = join(dir, plan.changes[0].path);
+  fs.writeFileSync(path, "mine");
+  assert.throws(() => resolveItem(p, "fade-up", dir, true));
+  assert.equal(fs.readFileSync(path, "utf8"), "mine");
+  assert.ok(
+    resolveItem(p, "fade-up", fixture(t, { "framer-motion": "15.0.3" }))
+      .conflicts.length,
+  );
+  assert.ok(
+    resolveItem(p, "fade-up", fixture(t, { motion: "7.0.0" })).conflicts.length,
+  );
+});
+test("CLI JSON success and failure", (t) => {
+  const dir = fixture(t);
+  for (const args of [
+    "providers",
+    "doctor",
+    "sources",
+    "list shadcn",
+    "info shadcn/button",
+    "search chart",
+    "add lucide/arrow-right --dry-run",
+    "diff shadcn/dialog",
+    "info missing/id",
+    "sync missing",
+    "outdated missing",
+    "rollback missing",
+    "list missing",
+    "add motion/unknown",
+  ]) {
+    const r = spawnSync(
+      process.execPath,
+      ["tooling/cli.mjs", ...args.split(" "), "--json", "--dir", dir],
+      { encoding: "utf8" },
+    );
+    assert.equal(
+      r.status,
+      /missing|unknown/.test(args) ? 2 : args.startsWith("diff") ? 1 : 0,
+      args + r.stderr,
+    );
+    JSON.parse(r.stdout || r.stderr);
+  }
+});
