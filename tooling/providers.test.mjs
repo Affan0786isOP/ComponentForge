@@ -134,6 +134,11 @@ function storeFixture(t) {
 
 test("restore a verified snapshot and reject a corrupted rollback target", async (t) => {
   const dir = storeFixture(t);
+  const windowsGuide = "navigation/providers/motion.md";
+  fs.writeFileSync(
+    join(dir, windowsGuide),
+    read(windowsGuide).replaceAll("\n", "\r\n"),
+  );
   const store = await import("../" + dir + "/tooling/store.mjs");
   const p = store.providers.find((x) => x.id === "motion");
   const before = store.load(p);

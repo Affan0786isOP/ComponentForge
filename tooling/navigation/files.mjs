@@ -51,7 +51,13 @@ export function changes(output) {
     if (directories.includes(path)) throw Error("Expected file " + path);
     const prior = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
     const next = output.get(path) ?? null;
-    if (prior === next) continue;
+    // Git may leave CRLF guides in place when switching across the commit
+    // introducing LF attributes. Source and notices still need byte parity.
+    if (
+      prior === next ||
+      (path.endsWith(".md") && prior?.replaceAll("\r\n", "\n") === next)
+    )
+      continue;
     before[path] = prior;
     after[path] = next;
   }
