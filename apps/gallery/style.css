@@ -119,3 +119,48 @@ footer {
   border-top: 1px solid var(--rule);
   padding-top: 15px;
 }
+.library {
+  margin-bottom: 24px;
+}
+.filters,
+.entry {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.filters > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.explorer {
+  overflow-wrap: anywhere;
+}
+.catalog {
+  max-height: 352px;
+  overflow: auto;
+  margin-block: 16px;
+}
+.entry {
+  height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  border-bottom: 1px solid var(--rule);
+}
+.entry a {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.entry button {
+  flex: none;
+  padding: 4px 10px;
+}
+.explorer pre {
+  overflow: auto;
+  max-height: 320px;
+}
+.explorer summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
