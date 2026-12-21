@@ -1,8 +1,12 @@
 # ComponentForge
 
-**Agents** · Start with [AGENTS.md](AGENTS.md) or the [routing table](ROUTING.md). Run `node tooling/cli.mjs route "animated chart" --compact --json` for a shortlist. See [integration and API](docs/agent-integration.md).
+Reusable UI components for developers and AI agents, with original implementations and integrations from 19 providers.
 
-A registry of original components and integrations from 19 providers for developers and [DevForge](https://github.com/Affan0786isOP/DevForge). Use Node 24 and npm from the checkout.
+**For AI agents** — Start with [ROUTING.md](ROUTING.md). Follow only the links that match your task and host. GitHub read access is enough for discovery. Local tools are optional.
+
+## Try the gallery
+
+Use Node 24 and npm in a trusted checkout.
 
 ```sh
 npm ci
@@ -22,7 +26,7 @@ npm run cf -- add shadcn/button --dir ../app --dry-run
 npm run cf -- doctor
 ```
 
-See the [CLI, architecture and migration guide](docs/v2.md), [source inventory](SOURCES.md) and [draft release notes](CHANGELOG.md). Global publication and deployment remain pending.
+See [agent integration and the static API](docs/agent-integration.md), [CLI and migration](docs/v2.md), [source inventory](SOURCES.md) and [draft release notes](CHANGELOG.md). Global publication and deployment remain pending.
 
 The first gallery build installs the separate preview lockfile. Open Explore 19 providers to try reviewed integrations, inspect sources, switch frame width or simulate reduced motion. Run npm run cf -- outdated to refresh local update indicators.
 
