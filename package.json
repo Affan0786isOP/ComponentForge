@@ -2,13 +2,16 @@
   "name": "componentforge",
   "description": "ComponentForge component validation workspace",
   "scripts": {
-    "check": "tsc --noEmit",
+    "check": "node tooling/registry.mjs && tsc --noEmit && node --test tooling/*.test.mjs",
     "test": "playwright test",
     "dev": "vite --host 127.0.0.1 --port 4173 --strictPort",
     "build": "vite build",
-    "prepare-demo": "node -e \"require('node:fs').copyFileSync('components/theme-switcher/theme-init.js','public/theme-init.js')\"",
+    "prepare-demo": "node tooling/registry.mjs --assets",
     "predev": "npm run prepare-demo",
-    "prebuild": "npm run prepare-demo"
+    "prebuild": "npm run prepare-demo",
+    "registry": "node tooling/registry.mjs --write",
+    "cf": "node tooling/cli.mjs",
+    "new": "node tooling/new.mjs"
   },
   "type": "module",
   "devDependencies": {
@@ -16,6 +19,7 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "ajv": "^8.20.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "6.0.3",

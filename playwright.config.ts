@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 const executablePath = process.env.CF_CHROMIUM_EXECUTABLE;
 export default defineConfig({
   testDir: './tests',
-  testMatch: 'theme-switcher.spec.ts',
+  testMatch: '**/*.spec.ts',
   fullyParallel: true,
   workers: 2,
   retries: 0,
@@ -14,7 +14,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npm run dev',
-    url: 'http://127.0.0.1:4173/demos/theme-switcher/demo.html',
+    url: 'http://127.0.0.1:4173/',
     reuseExistingServer: !process.env.CI,
     timeout: 30000,
   },

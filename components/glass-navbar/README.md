@@ -32,3 +32,7 @@ The example is an integration pattern, not a validated full React navbar. For th
 
 ## Verification
 The V3 material source and contrast model are tested in its preview build. The isolated ComponentForge adapter and React integration example have not yet been compiled or browser-tested in a consuming application. Verify both themes, compact/expanded transition, active/hover label contrast, mobile scroll and real Chromium/Safari/Firefox rendering; check mount/unmount, reduced motion/transparency, forced colors and browser navigation. Retain the MIT notices in any redistribution.
+
+## Included React adapter
+
+With the React install, import `GlassNavbar` from `./adapters/react` relative to this directory. Supply the boolean compact prop and children. The adapter imports the stylesheet and cleans up refraction on unmount. The gallery exercises this wrapper. Independent consuming-app verification remains pending.

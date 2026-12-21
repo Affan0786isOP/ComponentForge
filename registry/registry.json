@@ -1,0 +1,88 @@
+[
+  {
+    "name": "animated-icons",
+    "category": "feedback",
+    "version": "0.1.0",
+    "status": "experimental",
+    "source": "ComponentForge original CSS",
+    "tags": [
+      "loading",
+      "success",
+      "error",
+      "spinner",
+      "status"
+    ],
+    "files": [
+      "components/animated-icons/icons.css",
+      "components/animated-icons/README.md"
+    ],
+    "adapters": {
+      "react": [
+        "components/animated-icons/adapters/react.tsx"
+      ]
+    },
+    "assets": {},
+    "dependencies": [],
+    "evidence": []
+  },
+  {
+    "name": "glass-navbar",
+    "category": "navigation",
+    "version": "0.1.0",
+    "status": "experimental",
+    "source": "Affan-Portfolio-V3 58445987 and liquid-glass-js MIT (LICENSE.txt)",
+    "tags": [
+      "glass",
+      "header",
+      "navigation",
+      "refraction"
+    ],
+    "files": [
+      "components/glass-navbar/glass-navbar.ts",
+      "components/glass-navbar/glass-navbar.css",
+      "components/glass-navbar/LICENSE.txt",
+      "components/glass-navbar/README.md"
+    ],
+    "adapters": {
+      "react": [
+        "components/glass-navbar/adapters/react.tsx"
+      ]
+    },
+    "assets": {},
+    "dependencies": [],
+    "evidence": []
+  },
+  {
+    "name": "theme-switcher",
+    "category": "controls",
+    "version": "0.1.0",
+    "status": "experimental",
+    "source": "Saad-Portfolio v2.4.11 and PULSE-2.1 0b4160f",
+    "tags": [
+      "dark",
+      "light",
+      "toggle",
+      "theme",
+      "radial",
+      "favicon"
+    ],
+    "files": [
+      "components/theme-switcher/theme-controller.ts",
+      "components/theme-switcher/theme-init.js",
+      "components/theme-switcher/adaptive-favicon.ts",
+      "components/theme-switcher/theme-palette.css",
+      "components/theme-switcher/theme-switcher.css",
+      "components/theme-switcher/README.md"
+    ],
+    "adapters": {
+      "react": [
+        "components/ui/theme-switcher.tsx"
+      ]
+    },
+    "assets": {
+      "theme-init.js": "components/theme-switcher/theme-init.js"
+    },
+    "dependencies": [],
+    "evidence": []
+  }
+]
