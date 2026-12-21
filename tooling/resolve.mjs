@@ -18,6 +18,32 @@ export function resolveItem(p, item, dir, apply = false, overrides = {}) {
     ? JSON.parse(fs.readFileSync(resolve(root, "package.json")))
     : {};
   const deps = { ...manifest.devDependencies, ...manifest.dependencies };
+  const installed = {};
+  for (const name of new Set([
+    ...Object.keys(p.requires),
+    ...Object.keys(d.dependencies),
+    ...Object.keys(d.peers),
+    "react",
+    "react-dom",
+    "framer-motion",
+    "motion",
+  ])) {
+    const path = "node_modules/" + name + "/package.json";
+    if (has(path)) {
+      const actual = JSON.parse(
+        fs.readFileSync(resolve(root, path), "utf8"),
+      ).version;
+      if (semver.valid(actual)) installed[name] = actual;
+    }
+  }
+  const configuration = [
+    "tsconfig.json",
+    "jsconfig.json",
+    "vite.config.ts",
+    "tailwind.config.js",
+    "tailwind.config.ts",
+    "components.json",
+  ].filter(has);
   const manager =
     manifest.packageManager?.split("@")[0] ||
     Object.entries({
@@ -80,6 +106,15 @@ export function resolveItem(p, item, dir, apply = false, overrides = {}) {
     (!semver.validRange(deps.react) || !semver.intersects(deps.react, ">=18"))
   )
     conflicts.push("React 18 or later required");
+  for (const [name, version] of Object.entries(installed)) {
+    if (!deps[name]) continue;
+    if (
+      !semver.satisfies(version, deps[name]) ||
+      (d.peers[name] && !semver.satisfies(version, d.peers[name])) ||
+      (required[name] && !semver.satisfies(version, "^" + required[name]))
+    )
+      conflicts.push("Installed version mismatch " + name + " " + version);
+  }
   if (!deps.react) conflicts.push("React host required");
   for (const [name, range] of Object.entries(d.peers)) {
     if (!deps[name] && !required[name] && !d.optional[name]?.optional)
@@ -149,6 +184,9 @@ export function resolveItem(p, item, dir, apply = false, overrides = {}) {
     framework: deps.next ? "Next.js" : deps.astro ? "Astro" : "React",
     build: deps.vite ? "Vite" : undefined,
     tailwind: deps.tailwindcss,
+    configuration,
+    installed,
+    clientBoundary: true,
     setup: p.registry
       ? "Configure Tailwind and theme tokens. Use a client boundary."
       : "React client component",

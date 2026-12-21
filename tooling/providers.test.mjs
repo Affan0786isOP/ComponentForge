@@ -108,3 +108,36 @@ test("CLI JSON success and failure", (t) => {
     JSON.parse(r.stdout || r.stderr);
   }
 });
+
+test("restore a verified snapshot and reject a corrupted rollback target", async (t) => {
+  const dir = fs.mkdtempSync(".cf-rollback-");
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.cpSync("registry", join(dir, "registry"), { recursive: true });
+  fs.mkdirSync(join(dir, "tooling"));
+  for (const file of ["store.mjs", "fetch.mjs", "validate.mjs"])
+    fs.copyFileSync(join("tooling", file), join(dir, "tooling", file));
+  const store = await import("../" + dir + "/tooling/store.mjs");
+  const p = store.providers.find((x) => x.id === "motion");
+  const before = store.load(p);
+  const fake = {
+    ...before,
+    version: "99.0.0",
+    dependencies: { motion: "99.0.0" },
+  };
+  await store.sync([p], true, false, () => fake);
+  assert.equal(store.load(p).version, "99.0.0");
+  await store.sync([p], true, true);
+  assert.deepEqual(store.load(p), before);
+  const pin = store.read("registry/upstream.lock.json");
+  fs.appendFileSync(
+    join(
+      dir,
+      "registry",
+      "indexes",
+      "motion-" + store.lock.motion.previous + ".json",
+    ),
+    "x",
+  );
+  await assert.rejects(store.sync([p], true, true), /Integrity/);
+  assert.equal(store.read("registry/upstream.lock.json"), pin);
+});
