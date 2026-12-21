@@ -12,7 +12,10 @@ A headless dialog namespace for custom overlays. Use for modal semantics when th
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get radix/dialog --source --json`.
+Copy the [complete directory](../../../distribution/radix/dialog/) with its relative paths and notices.
+
+- [Entry · dialog.tsx](../../../distribution/radix/dialog/dialog.tsx)
+- [LICENSE.txt](../../../distribution/radix/dialog/LICENSE.txt)
 
 Preserve the [license](../../../licenses/radix.txt), local edits and snapshot `4d1c2bd2eaed699e6e166da5f7a57bc71d0d49cdc61a65ec21a6ce73016e8245`.
 

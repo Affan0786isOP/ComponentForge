@@ -6,6 +6,8 @@ Start at the [README](../README.md) and follow [ROUTING.md](../ROUTING.md) at th
 
 Selection is read-only. Before authorized integration, preserve local edits and license notices, inspect the proposed dependencies and check for incompatible versions. Review the host diff, build and exercise keyboard navigation, focus, reduced motion, small screens and any server rendering boundary. Discovery alone does not prove host compatibility.
 
+For example, [charts](../navigation/categories/charts.md) leads to the [animated line chart](../navigation/components/bklit/line-chart.md) and its entry, supporting files and notices. Copy the complete selected directory with relative paths intact. Package adapters wrap named exports or hooks and still require the listed packages. [Icon ranges](../navigation/icons/README.md) give exact imports. [Originals](../navigation/categories/originals.md) stay in their existing directories. Skip any entry marked pending review.
+
 ## Optional local CLI
 
 For local commands only, use a trusted checkout with Node 24 and run `npm ci` if dependencies are missing. All examples run at the checkout root. Omit `--dir` for unverified suggestions. Use `--framework react` when previewing an original React adapter.

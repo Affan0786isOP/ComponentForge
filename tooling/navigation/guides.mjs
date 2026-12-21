@@ -4,6 +4,7 @@ import { providers, load, lock } from "../store.mjs";
 import { materialize } from "../resolve.mjs";
 import { names } from "./routes.mjs";
 import { guidance, usage, originals } from "./guidance.mjs";
+import { iconPages, iconDirectory } from "./icons.mjs";
 
 const code = (text) => "`" + text + "`";
 const link = (label, url) => `[${label}](${url})`;
@@ -30,7 +31,7 @@ function providerGuide(p, d, pin, reviewed) {
   const g = guidance[p.id];
   const available =
     p.method === "icons"
-      ? `${d.items.length} named exports. Look up the selected name in the [icon guide](../categories/icons.md).`
+      ? `[Find one of ${d.items.length} named exports by initial](../icons/README.md#${p.id}).`
       : bullets(
           d.items.map((item) => {
             const id = p.id + "/" + item;
@@ -84,12 +85,42 @@ Snapshot ${code(pin.key)} · synced ${pin.date}
 `;
 }
 
-function componentGuide(p, item, d, pin, required, reviewed) {
+function implementation(id, item, files) {
+  const root = "../../../distribution/" + id + "/";
+  const main = item + ".tsx";
+  if (!files[main] || !files["LICENSE.txt"])
+    throw Error("Incomplete source for " + id);
+  const paths = Object.keys(files);
+  const important = paths.filter(
+    (name) =>
+      name !== main &&
+      (paths.length <= 6 || name === "utils.ts" || name.includes("LICENSE")),
+  );
+  return [
+    "Copy the " +
+      link("complete directory", root) +
+      " with its relative paths and notices.",
+    bullets([
+      link("Entry · " + main, root + main),
+      ...important.map((file) => link(file, root + file)),
+    ]),
+    ...(paths.length > 6
+      ? [
+          link(
+            "All " + paths.length + " source and notice files",
+            root + "FILES.md",
+          ) + " · include nested folders.",
+        ]
+      : []),
+  ].join("\n\n");
+}
+
+function componentGuide(p, item, d, pin, required, files) {
   const id = p.id + "/" + item;
   const g = guidance[p.id];
   const [title, example] = usage[id];
-  const source = reviewed
-    ? `In a trusted checkout use ${code("node tooling/cli.mjs get " + id + " --source --json")}.`
+  const source = files
+    ? implementation(id, item, files)
     : "**Pending review.** Do not copy this revision. Use a compatible host implementation or an earlier approved pin.";
   return `# ${names[p.id]} · ${title}
 
@@ -111,7 +142,7 @@ Preserve the [license](../../../licenses/${p.id}.txt), local edits and snapshot 
 
 ${g.setup} ${g.avoid}
 
-${reviewed ? "Example inside the host component, using host data and handlers\n\n```tsx\n" + example + "\n```\n" : ""}
+${files ? "Example inside the host component, using host data and handlers\n\n```tsx\n" + example + "\n```\n" : ""}
 ## Verification
 
 Build in the host. ${g.verify}
@@ -152,7 +183,8 @@ ${m.source}. Preserve notices and any local edits. See the [manifest](../../comp
 `;
 }
 
-export function* guides() {
+export function* guides(approvals = approved) {
+  const index = [];
   for (const m of registry) {
     if (["reference", "deprecated"].includes(m.status)) continue;
     yield ["navigation/components/" + m.name + ".md", originalGuide(m)];
@@ -160,21 +192,55 @@ export function* guides() {
   for (const p of providers) {
     const pin = lock[p.id];
     const d = load(p);
-    const reviewed = pin.key === approved[p.id];
+    const reviewed = pin.key === approvals[p.id];
     if (pin.version !== d.version) throw Error("Pin mismatch " + p.id);
+    if (
+      reviewed &&
+      !["MIT", "Apache-2.0"].includes(d.spdx) &&
+      !(
+        p.id === "lucide" &&
+        d.spdx === "NOASSERTION" &&
+        /ISC License/.test(d.license) &&
+        /MIT License/.test(d.license)
+      )
+    )
+      throw Error("Review redistribution terms for " + p.id);
     yield [
       "navigation/providers/" + p.id + ".md",
       providerGuide(p, d, pin, reviewed),
     ];
-    if (p.method === "icons") continue;
+    if (p.method === "icons") {
+      yield* iconPages(p, d, reviewed, index);
+      continue;
+    }
     for (const item of d.items) {
       if (!/^[a-z0-9-]+$/.test(item)) throw Error("Invalid item");
       const required = { ...d.dependencies, ...p.requires };
-      materialize(p, item, d, required);
+      const files = materialize(p, item, d, required);
+      if (reviewed) {
+        const dir = `distribution/${p.id}/${item}/`;
+        for (const [name, text] of Object.entries(files)) {
+          if (
+            !/^(?:[\w-]+\/)*(?:[\w-]+\.tsx?|LICENSE-[\w-]+|LICENSE\.txt)$/.test(
+              name,
+            )
+          )
+            throw Error("Unexpected source " + name);
+          yield [dir + name, text];
+        }
+        const paths = Object.keys(files);
+        if (paths.length > 6) {
+          yield [
+            dir + "FILES.md",
+            `# ${p.id}/${item} source files\n\nKeep these paths together, including all notices.\n\n${bullets(paths.sort().map((file) => link(file, file)))}\n`,
+          ];
+        }
+      }
       yield [
         `navigation/components/${p.id}/${item}.md`,
-        componentGuide(p, item, d, pin, required, reviewed),
+        componentGuide(p, item, d, pin, required, reviewed ? files : null),
       ];
     }
   }
+  yield ["navigation/icons/README.md", iconDirectory(index)];
 }

@@ -12,7 +12,7 @@ Avoid namespace imports, guessed export names and a second icon runtime.
 
 ## Available components
 
-2199 named exports. Look up the selected name in the [icon guide](../categories/icons.md).
+[Find one of 2199 named exports by initial](../icons/README.md#lucide).
 
 ## Requirements
 

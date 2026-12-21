@@ -12,7 +12,7 @@ Avoid mixing icon families for a single ordinary glyph.
 
 ## Available components
 
-1512 named exports. Look up the selected name in the [icon guide](../categories/icons.md).
+[Find one of 1512 named exports by initial](../icons/README.md#phosphor).
 
 ## Requirements
 

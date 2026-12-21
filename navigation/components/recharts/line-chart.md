@@ -12,7 +12,10 @@ A LineChart export for conventional React graphs. Use for a labeled trend with o
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get recharts/line-chart --source --json`.
+Copy the [complete directory](../../../distribution/recharts/line-chart/) with its relative paths and notices.
+
+- [Entry · line-chart.tsx](../../../distribution/recharts/line-chart/line-chart.tsx)
+- [LICENSE.txt](../../../distribution/recharts/line-chart/LICENSE.txt)
 
 Preserve the [license](../../../licenses/recharts.txt), local edits and snapshot `ab350dbcb7081c400490809418a5e9989fc3d45e2426ff4277093b2792238983`.
 

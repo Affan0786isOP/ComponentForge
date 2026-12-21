@@ -12,7 +12,11 @@ Styled button and modal source that the host can own. Use when Tailwind and sema
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get shadcn/button --source --json`.
+Copy the [complete directory](../../../distribution/shadcn/button/) with its relative paths and notices.
+
+- [Entry · button.tsx](../../../distribution/shadcn/button/button.tsx)
+- [utils.ts](../../../distribution/shadcn/button/utils.ts)
+- [LICENSE.txt](../../../distribution/shadcn/button/LICENSE.txt)
 
 Preserve the [license](../../../licenses/shadcn.txt), local edits and snapshot `14d276f0681d12589f8cc0c8991358cc8e7b5741527fe520a99422365c58e0d7`.
 

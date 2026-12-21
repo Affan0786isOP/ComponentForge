@@ -12,7 +12,10 @@ The default React carousel hook. Use for a draggable viewport with controlled sl
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get embla/carousel --source --json`.
+Copy the [complete directory](../../../distribution/embla/carousel/) with its relative paths and notices.
+
+- [Entry · carousel.tsx](../../../distribution/embla/carousel/carousel.tsx)
+- [LICENSE.txt](../../../distribution/embla/carousel/LICENSE.txt)
 
 Preserve the [license](../../../licenses/embla.txt), local edits and snapshot `2317d1f2acc3691463a79213d4908bbf721c1b390762fd6b7e01d504618f00a0`.
 

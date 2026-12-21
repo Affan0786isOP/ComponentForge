@@ -12,7 +12,10 @@ A hook to render a window of a long list. Use when measuring the list shows exce
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get tanstack-virtual/use-virtualizer --source --json`.
+Copy the [complete directory](../../../distribution/tanstack-virtual/use-virtualizer/) with its relative paths and notices.
+
+- [Entry · use-virtualizer.tsx](../../../distribution/tanstack-virtual/use-virtualizer/use-virtualizer.tsx)
+- [LICENSE.txt](../../../distribution/tanstack-virtual/use-virtualizer/LICENSE.txt)
 
 Preserve the [license](../../../licenses/tanstack-virtual.txt), local edits and snapshot `2453a19f46be4a43eae06e878c832f725ed51c41c1bc3f576881ca7f7c6cda07`.
 

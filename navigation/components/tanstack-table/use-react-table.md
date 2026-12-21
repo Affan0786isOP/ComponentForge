@@ -12,7 +12,10 @@ A headless table model for React rows and columns. Use when sorting, filtering o
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get tanstack-table/use-react-table --source --json`.
+Copy the [complete directory](../../../distribution/tanstack-table/use-react-table/) with its relative paths and notices.
+
+- [Entry · use-react-table.tsx](../../../distribution/tanstack-table/use-react-table/use-react-table.tsx)
+- [LICENSE.txt](../../../distribution/tanstack-table/use-react-table/LICENSE.txt)
 
 Preserve the [license](../../../licenses/tanstack-table.txt), local edits and snapshot `86f1ac2310f7c819fbee134005540b192dfb0afc448653987d3c75556e9ff716`.
 

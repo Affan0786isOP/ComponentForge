@@ -12,7 +12,10 @@ Anchored positioning through the useFloating hook. Use for custom popovers that 
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get floating/use-floating --source --json`.
+Copy the [complete directory](../../../distribution/floating/use-floating/) with its relative paths and notices.
+
+- [Entry · use-floating.tsx](../../../distribution/floating/use-floating/use-floating.tsx)
+- [LICENSE.txt](../../../distribution/floating/use-floating/LICENSE.txt)
 
 Preserve the [license](../../../licenses/floating.txt), local edits and snapshot `027ff2bea4a40ac7a4b446897dfc50d8e5872a0b21f01fa1be8fe141a2bdd792`.
 

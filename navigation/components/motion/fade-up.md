@@ -12,7 +12,10 @@ A reduced-motion-aware entrance preset for React content. Use when a small upwar
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get motion/fade-up --source --json`.
+Copy the [complete directory](../../../distribution/motion/fade-up/) with its relative paths and notices.
+
+- [Entry · fade-up.tsx](../../../distribution/motion/fade-up/fade-up.tsx)
+- [LICENSE.txt](../../../distribution/motion/fade-up/LICENSE.txt)
 
 Preserve the [license](../../../licenses/motion.txt), local edits and snapshot `a968f495b2263092cf57ae1d2f0dd8cdfaddb4904289112f2e97abe2a667ef6c`.
 

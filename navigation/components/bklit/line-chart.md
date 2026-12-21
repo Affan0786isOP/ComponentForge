@@ -12,7 +12,14 @@ Animated time-series line charts with local chart utilities. Use for motion-led 
 
 ## Implementation
 
-In a trusted checkout use `node tooling/cli.mjs get bklit/line-chart --source --json`.
+Copy the [complete directory](../../../distribution/bklit/line-chart/) with its relative paths and notices.
+
+- [Entry · line-chart.tsx](../../../distribution/bklit/line-chart/line-chart.tsx)
+- [utils.ts](../../../distribution/bklit/line-chart/utils.ts)
+- [patterns/LICENSE-visx-pattern](../../../distribution/bklit/line-chart/patterns/LICENSE-visx-pattern)
+- [LICENSE.txt](../../../distribution/bklit/line-chart/LICENSE.txt)
+
+[All 103 source and notice files](../../../distribution/bklit/line-chart/FILES.md) · include nested folders.
 
 Preserve the [license](../../../licenses/bklit.txt), local edits and snapshot `dcceec6e556922aa62e8ffc85cf9ec130e0f2483f63d1eef0cd0d30eaf17ec27`.
 
