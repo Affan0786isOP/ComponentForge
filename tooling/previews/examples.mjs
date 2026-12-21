@@ -66,7 +66,7 @@ export const examples = {
   ],
   r3f: [
     'import {Cube} from "./cube"',
-    'return document.createElement("canvas").getContext("webgl2")?<div style={{width:260,height:200}}><Cube/></div>:<p>WebGL 2 unavailable on this device</p>',
+    'if(!active)return <button onClick={toggle}>Start 3D preview</button>;const gl=document.createElement("canvas").getContext("webgl2");gl?.getExtension("WEBGL_lose_context")?.loseContext();return gl?<div style={{width:260,height:200}}><Cube/></div>:<p>WebGL 2 unavailable on this device</p>',
   ],
   autoanimate: [
     'import {useAutoAnimate} from "@formkit/auto-animate/react"',

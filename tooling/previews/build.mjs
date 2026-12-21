@@ -1,7 +1,7 @@
 import { hash } from "../fetch.mjs";
 import { build } from "esbuild";
 import { providers, load, lock } from "../store.mjs";
-import { resolveItem } from "../resolve.mjs";
+import { materialize, resolveItem } from "../resolve.mjs";
 import approved from "./approved.json" with { type: "json" };
 import fs from "node:fs";
 import { resolve } from "node:path";
@@ -23,6 +23,11 @@ for (const p of providers) {
   const d = load(p);
   for (const item of p.items) {
     const id = p.id + "/" + item;
+    if (p.method === "preset")
+      fs.writeFileSync(
+        out + "/" + approved[p.id] + "-" + item + ".txt",
+        materialize(p, item, d)[item + ".tsx"],
+      );
     const dest = out + "/" + approved[p.id] + "-" + item + ".js";
     const stamp = hash(
       JSON.stringify([

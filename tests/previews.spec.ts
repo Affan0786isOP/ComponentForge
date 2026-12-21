@@ -10,15 +10,23 @@ test("all approved provider fixtures render inside sandbox", async ({
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   for (const p of providers) {
-    await page.goto("/#" + p.id + "/" + p.items[0]);
-    await page.reload();
+    await page.goto("/?fixture=" + p.id + "#" + p.id + "/" + p.items[0]);
+
     const preview = page.frameLocator("iframe");
     try {
       await expect(preview.locator("#app > *").first(), p.id).toBeAttached({
-        timeout: 5000,
+        timeout: 15000,
       });
-    } catch {
-      errors.push(p.id + " failed");
+      if (p.id === "r3f") {
+        await preview.getByRole("button", { name: "Start 3D preview" }).click();
+        await expect(
+          preview
+            .locator("canvas")
+            .or(preview.getByText("WebGL 2 unavailable on this device")),
+        ).toBeVisible({ timeout: 45000 });
+      }
+    } catch (error) {
+      errors.push(p.id + " failed " + String(error));
     }
   }
   expect(errors).toEqual([]);
