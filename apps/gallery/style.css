@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 16px/1.5 system-ui;
+}
+main {
+  width: min(1160px, 92%);
+  margin: auto;
+  padding: 32px 0;
+}
+.brand,
+footer,
+.tools,
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 22px;
+}
+.brand span,
+small,
+footer {
+  font: 12px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+h1 {
+  font: normal clamp(42px, 7vw, 90px)/1 Georgia;
+  letter-spacing: -0.055em;
+  margin: 70px 0 36px;
+}
+h1 span,
+a {
+  color: var(--accent);
+}
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 10px 16px;
+  border-radius: 12px;
+  min-height: 44px;
+  min-width: 0;
+}
+input {
+  flex: 1;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--accent);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+article {
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  min-width: 0;
+}
+h2 {
+  text-transform: capitalize;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  margin: 6px 0 20px;
+}
+.stage {
+  height: 220px;
+  border-radius: 14px;
+  background: var(--canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+.stage.glass-navbar {
+  background:
+    radial-gradient(ellipse at 28% 38%, #ee936b, transparent 48%),
+    linear-gradient(125deg, #ffdbc7, #9a90e4);
+}
+header {
+  width: 90%;
+  padding: 14px;
+  border-radius: 32px;
+  font-size: 14px;
+}
+.animated-icons span {
+  font-size: 24px;
+  text-transform: capitalize;
+}
+code {
+  display: block;
+  overflow-wrap: anywhere;
+  font: 14px/1.65 monospace;
+  margin: 22px 0;
+  min-height: 70px;
+}
+footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 15px;
+}

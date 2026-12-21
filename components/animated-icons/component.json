@@ -1,0 +1,26 @@
+{
+  "name": "animated-icons",
+  "category": "feedback",
+  "version": "0.1.0",
+  "status": "experimental",
+  "source": "ComponentForge original CSS",
+  "tags": [
+    "loading",
+    "success",
+    "error",
+    "spinner",
+    "status"
+  ],
+  "files": [
+    "components/animated-icons/icons.css",
+    "components/animated-icons/README.md"
+  ],
+  "adapters": {
+    "react": [
+      "components/animated-icons/adapters/react.tsx"
+    ]
+  },
+  "assets": {},
+  "dependencies": [],
+  "evidence": []
+}

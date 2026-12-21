@@ -6,10 +6,34 @@
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "skipLibCheck": true,
-    "types": ["vite/client", "node"],
-    "verbatimModuleSyntax": true
+    "types": [
+      "vite/client",
+      "node"
+    ],
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@/lib/utils": [
+        "./tooling/fixtures/utils.ts"
+      ],
+      "@/components/*": [
+        "./components/*"
+      ]
+    }
   },
-  "include": ["components/theme-switcher/*.ts", "components/ui/theme-switcher.tsx", "demos/theme-switcher/*.ts", "demos/theme-switcher/*.tsx", "tests/theme-switcher.spec.ts", "playwright.config.ts", "vite.config.ts"]
+  "include": [
+    "components",
+    "foundations",
+    "apps",
+    "demos",
+    "tests",
+    "playwright.config.ts",
+    "vite.config.ts"
+  ]
 }

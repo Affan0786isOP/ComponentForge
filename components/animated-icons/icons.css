@@ -1,0 +1,53 @@
+.cf-state-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  vertical-align: middle;
+  color: inherit;
+}
+.cf-state-icon::before {
+  content: '';
+  display: block;
+}
+.cf-state-icon[data-state='loading']::before {
+  width: 0.85em;
+  height: 0.85em;
+  border: 0.13em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: cf-turn 0.85s linear infinite;
+}
+.cf-state-icon[data-state='success']::before {
+  width: 0.8em;
+  height: 0.4em;
+  border: solid currentColor;
+  border-width: 0 0 0.14em 0.14em;
+  transform: translateY(-15%) rotate(-45deg);
+  animation: cf-appear 0.2s ease-out;
+}
+.cf-state-icon[data-state='error']::before {
+  content: '!';
+  font: bold 1em/1 system-ui;
+  border: 0.1em solid;
+  border-radius: 50%;
+  width: 1em;
+  text-align: center;
+  animation: cf-appear 0.2s ease-out;
+}
+@keyframes cf-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes cf-appear {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-state-icon[data-state]::before {
+    animation: none;
+  }
+}

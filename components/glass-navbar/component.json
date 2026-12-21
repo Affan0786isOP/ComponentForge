@@ -1,0 +1,27 @@
+{
+  "name": "glass-navbar",
+  "category": "navigation",
+  "version": "0.1.0",
+  "status": "experimental",
+  "source": "Affan-Portfolio-V3 58445987 and liquid-glass-js MIT (LICENSE.txt)",
+  "tags": [
+    "glass",
+    "header",
+    "navigation",
+    "refraction"
+  ],
+  "files": [
+    "components/glass-navbar/glass-navbar.ts",
+    "components/glass-navbar/glass-navbar.css",
+    "components/glass-navbar/LICENSE.txt",
+    "components/glass-navbar/README.md"
+  ],
+  "adapters": {
+    "react": [
+      "components/glass-navbar/adapters/react.tsx"
+    ]
+  },
+  "assets": {},
+  "dependencies": [],
+  "evidence": []
+}

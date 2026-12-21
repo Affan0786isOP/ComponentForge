@@ -1,12 +1,7 @@
 import { defineConfig } from 'vite';
-import { resolve } from 'node:path';
+import { globSync } from 'node:fs';
 export default defineConfig({
   build: {
-    rolldownOptions: {
-      input: {
-        vanilla: resolve('demos/theme-switcher/demo.html'),
-        react: resolve('demos/theme-switcher/react.html'),
-      },
-    },
+    rolldownOptions: { input: ['index.html', ...globSync('demos/**/*.html')] },
   },
 });
