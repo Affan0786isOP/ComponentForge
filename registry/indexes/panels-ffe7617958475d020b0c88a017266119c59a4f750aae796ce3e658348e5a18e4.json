@@ -1,0 +1,24 @@
+{
+  "license": "The MIT License (MIT)\n\nCopyright (c) 2018 Brian Vaughn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+  "spdx": "MIT",
+  "files": {},
+  "items": [
+    "group"
+  ],
+  "dependencies": {
+    "react-resizable-panels": "4.27.6"
+  },
+  "peers": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "@types/react": "^18.2.6 || ^19.0.0"
+  },
+  "version": "4.27.6",
+  "commit": "ab79ae10ceceee405d6b5afd5ca9609574bd6214",
+  "sha256": "03e5f11fc322354339109ecb7ef79b1c623e00f2f5cdb5b2eb29e60e8459d1a1",
+  "optional": {
+    "@types/react": {
+      "optional": true
+    }
+  }
+}
