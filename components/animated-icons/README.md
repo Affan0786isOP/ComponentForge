@@ -9,3 +9,7 @@ Update both the text and the state together. Use loading, success or error.
 
 The icons inherit text color and size. Movement stops under reduced motion.
 This is an original CSS implementation, independent of any pending source import.
+
+## Licensing
+
+Retain [LICENSE-MIT.txt](LICENSE-MIT.txt) with every copy, including CSS-only or adapter-only use. This notice covers the original ComponentForge work.

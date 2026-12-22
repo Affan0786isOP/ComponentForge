@@ -1,7 +1,7 @@
 {
   "name": "animated-icons",
   "category": "feedback",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "experimental",
   "source": "ComponentForge original CSS",
   "tags": [
@@ -13,7 +13,8 @@
   ],
   "files": [
     "components/animated-icons/icons.css",
-    "components/animated-icons/README.md"
+    "components/animated-icons/README.md",
+    "components/animated-icons/LICENSE-MIT.txt"
   ],
   "adapters": {
     "react": [

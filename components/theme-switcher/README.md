@@ -77,3 +77,7 @@ npm test
 npm run dev
 ```
 Visit `/demos/theme-switcher/demo.html` or `/demos/theme-switcher/react.html`. The GitHub Actions workflow executes all three browser projects. The core's CI status is the release gate; do not infer cross-browser validation from a successful build alone.
+
+## Licensing
+
+Retain [LICENSE-MIT.txt](LICENSE-MIT.txt) with every copy, including CSS-only or adapter-only use. This notice covers only Affan-controlled original portions; rights to pre-existing extracts remain subject to clearance.

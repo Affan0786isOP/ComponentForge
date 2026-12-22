@@ -1,6 +1,6 @@
 # MIT licensing readiness audit — 2026-12-22
 
-**Status: preliminary; do not merge until owner rights and distribution gates are cleared.** Baseline `ed2d4c9a47f679eaec03e8f06e0cad061c7753c6` (507 tracked blobs, complete recursive GitHub tree). The root previously had no LICENSE. Proposed MIT terms apply only to project-owned original work; they do not supersede external grants.
+**Status: scoped MIT implementation prepared on the draft branch; do not merge or publish until owner rights and distribution gates are cleared.** Baseline `ed2d4c9a47f679eaec03e8f06e0cad061c7753c6` (507 tracked blobs, complete recursive GitHub tree). The root previously had no LICENSE. Proposed MIT terms apply only to project-owned original work; they do not supersede external grants.
 
 ## Provider inventory
 
@@ -36,9 +36,39 @@ MPL entries are axe and lightningcss (including platform variants) in developmen
 
 - Confirm copyright-holder name and rights, including permissions for previous contributions and extracted client/other project code. Explicitly exclude unknown rights from MIT.
 - Verify upstream pinned texts and NOTICE files, copied headers, and redistributed preview/bundle licenses independently. Preserve existing generated notices; do not hand-edit generated source records.
-- Include the owner MIT notice in the three original-component install receipts/files, with manifests and regenerated indexes where needed; verify each CLI adapter in a clean host. Keep third-party component notices intact. No runtime/registry edits yet.
-- Confirm root LICENSE and scoped README/CONTRIBUTING language, then set MIT metadata in the private owner-controlled validation workspaces and their lockfile root entries. Do not change provider metadata, upstream snapshots, or private/public status.
+- Completed: owner MIT notice included in all three original-component manifests and deterministic registry/navigation outputs; all six targeted vanilla/React CLI install tests passed in a connector-reconstructed local fixture. Existing third-party component notices are unchanged.
+- Completed on branch: standard MIT root text, scoped README/CONTRIBUTING, and MIT metadata in private validation-workspace package and lockfile root entries. Dependency entries, provider data and private/public status are unchanged.
 - Run `npm run registry`, `npm run check`, `npm run build`, `npm test` and `npm run cf -- doctor`; record real evidence. Local clone failed TLS verification, so these checks were NOT run in this audit.
 - Merge only with explicit approval. No deployment, publishing or automatic merging.
 
 References: [MIT](https://opensource.org/license/mit), [Apache-2.0 section 4](https://apache.org/licenses/LICENSE-2.0.html), [upstream source inventory](../SOURCES.md).
+
+## Remediation follow-up
+
+The root MIT text and package root metadata are prepared for Affan-controlled original work only. [LICENSING.md](../LICENSING.md) explicitly excludes unclear rights and reference snapshots. The component notices are included in installable manifests and navigation guides; existing third-party files and pins were not changed. Owner approval to proceed was received; specific ownership/redistribution confirmation for extracted material and earlier contributions was requested and not yet recorded. No root LICENSE was retrieved from the three source projects at their recorded revisions.
+
+Provider catalog SHA-256 integrity and stored license-text equality: **19/19 matched**. Upstream root license comparison (trimmed text): **17/19 matched**, five at recorded commits and twelve at default branches. Two pinned revisions did not return a root license; package-level checks remain pending. Default-branch matches do not prove historical package rights.
+
+| Provider | License comparison | Revision evidence |
+|---|---|---|
+| shadcn | [Match](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md) | Current default branch |
+| lucide | [Match](https://github.com/lucide-icons/lucide/blob/main/LICENSE) | Current default branch |
+| motion | Not retrieved at recorded commit | Unresolved |
+| magicui | [Match](https://github.com/magicuidesign/magicui/blob/main/LICENSE.md) | Current default branch |
+| bklit | [Match](https://github.com/bklit/bklit-ui/blob/main/LICENSE) | Current default branch |
+| radix | [Match](https://github.com/radix-ui/primitives/blob/main/LICENSE) | Current default branch |
+| floating | [Match](https://github.com/floating-ui/floating-ui/blob/master/LICENSE) | Current default branch |
+| recharts | [Match](https://github.com/recharts/recharts/blob/main/LICENSE) | Current default branch |
+| embla | [Match](https://github.com/davidjerleke/embla-carousel/blob/0fe65834136f1aa35e4c1a4a477e5ccb4bb5ee54/LICENSE) | Recorded commit |
+| dndkit | [Match](https://github.com/clauderic/dnd-kit/blob/main/LICENSE) | Current default branch |
+| sonner | [Match](https://github.com/emilkowalski/sonner/blob/ecce1841c55e4a72dfe139a8992b56498660125e/LICENSE.md) | Recorded commit |
+| rhf | [Match](https://github.com/react-hook-form/react-hook-form/blob/master/LICENSE) | Current default branch |
+| tanstack-table | [Match](https://github.com/TanStack/table/blob/main/LICENSE) | Current default branch |
+| tanstack-virtual | [Match](https://github.com/TanStack/virtual/blob/main/LICENSE) | Current default branch |
+| react-aria | [Match](https://github.com/adobe/react-spectrum/blob/dc1ebd8570b660daea0af0212b12fe1e3b348fa0/LICENSE) | Recorded commit |
+| panels | [Match](https://github.com/bvaughn/react-resizable-panels/blob/ab79ae10ceceee405d6b5afd5ca9609574bd6214/LICENSE.md) | Recorded commit |
+| r3f | Not retrieved at recorded commit | Unresolved |
+| phosphor | [Match](https://github.com/phosphor-icons/react/blob/master/LICENSE) | Current default branch |
+| autoanimate | [Match](https://github.com/formkit/auto-animate/blob/d736c88dc0a98f886627ec29eb7357b5576ae3c3/LICENSE) | Recorded commit |
+
+All 18 checked distribution LICENSE.txt files match their respective provider notice byte-for-byte. Six targeted installation tests passed, using the actual original-component CLI with Node 24 and reconstructed source fixture (no npm install). Full npm/build/browser validation and actual generated bundle notice/source audit remain mandatory before merge or publication. Do not claim legal clearance from this metadata audit.

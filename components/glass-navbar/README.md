@@ -36,3 +36,7 @@ The V3 material source and contrast model are tested in its preview build. The i
 ## Included React adapter
 
 With the React install, import `GlassNavbar` from `./adapters/react` relative to this directory. Supply the boolean compact prop and children. The adapter imports the stylesheet and cleans up refraction on unmount. The gallery exercises this wrapper. Independent consuming-app verification remains pending.
+
+## Licensing
+
+Retain [LICENSE-MIT.txt](LICENSE-MIT.txt) with every copy, including CSS-only or adapter-only use. Also retain [LICENSE.txt](LICENSE.txt), which contains the original Liquid Glass notices.

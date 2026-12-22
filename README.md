@@ -56,6 +56,6 @@ Each component owns a [schema-validated manifest](registry/schemas/component.jso
 
 Run `npm run check` for metadata, TypeScript and CLI tests. Build all demo entries with `npm run build`. Install browser engines with `npx playwright install --with-deps chromium firefox webkit`, then run `npm test`. See [contribution and extraction workflow](CONTRIBUTING.md).
 
-## Licensing (proposal)
+## License
 
-MIT licensing is proposed for rights-controlled original ComponentForge work only. Provider code, dependencies, source snapshots and other third-party materials retain their original terms. See [licensing readiness and scope](docs/licensing-audit.md), [provider sources](SOURCES.md), and [provider notices](licenses/). No new license grant is made by this draft.
+Original Affan-controlled ComponentForge work is licensed under [MIT](LICENSE). See [license scope and exceptions](LICENSING.md), [provider sources](SOURCES.md), and [provider notices](licenses/). Third-party code and extracts with unverified rights are not relicensed. The licensing branch remains subject to the [audit's release gates](docs/licensing-audit.md).

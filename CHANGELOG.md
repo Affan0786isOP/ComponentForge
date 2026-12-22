@@ -1,5 +1,6 @@
 # v2.2.0 Git navigation (unreleased)
 
+- Add scoped MIT license and installable notices for original work; increment the three original components to 0.1.1. Upstream notices remain unchanged and extracted rights/release gates remain explicit.
 - Start at the README and follow the routing matrix, with shortcuts for known IDs and icon ranges.
 - Added guides for 19 providers, 15 categories and 21 non-icon entries, plus 10 composition recipes and 8 compatibility guides.
 - Published reviewed source and notices at stable paths. Provider sync updates navigation and withholds unreviewed source until approval.

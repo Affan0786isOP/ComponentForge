@@ -1,6 +1,6 @@
 # Light and dark theme control
 
-`theme-switcher` · 0.1.0 · experimental
+`theme-switcher` · 0.1.1 · experimental
 
 ## Requirements
 
@@ -14,6 +14,7 @@ Vanilla core with no package dependencies. Use the optional adapter only in a Re
 - [theme-palette.css](../../components/theme-switcher/theme-palette.css)
 - [theme-switcher.css](../../components/theme-switcher/theme-switcher.css)
 - [README.md](../../components/theme-switcher/README.md)
+- [LICENSE-MIT.txt](../../components/theme-switcher/LICENSE-MIT.txt)
 
 ## React adapter
 

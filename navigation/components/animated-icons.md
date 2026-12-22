@@ -1,6 +1,6 @@
 # Loading, success and error indicators
 
-`animated-icons` · 0.1.0 · experimental
+`animated-icons` · 0.1.1 · experimental
 
 ## Requirements
 
@@ -10,6 +10,7 @@ Vanilla core with no package dependencies. Use the optional adapter only in a Re
 
 - [icons.css](../../components/animated-icons/icons.css)
 - [README.md](../../components/animated-icons/README.md)
+- [LICENSE-MIT.txt](../../components/animated-icons/LICENSE-MIT.txt)
 
 ## React adapter
 

@@ -31,6 +31,16 @@ for (const m of entries.filter(
       assert.equal(cmd('check').status, 1);
       assert.equal(cmd('add').status, 0);
       assert.equal(cmd('check').status, 0);
+      const notice = 'components/' + m.name + '/LICENSE-MIT.txt';
+      assert.ok(m.files.includes(notice));
+      assert.equal(readFileSync(join(dir, notice), 'utf8'), readFileSync(notice, 'utf8'));
+      assert.match(readFileSync(join(dir, notice), 'utf8'), /Copyright \(c\) 2026 Affan/);
+      for (const file of m.files.filter((file) => /\/LICENSE[^/]*\.txt$/.test(file)))
+        assert.equal(readFileSync(join(dir, file), 'utf8'), readFileSync(file, 'utf8'));
+      rmSync(join(dir, notice));
+      assert.equal(cmd('check').status, 1);
+      assert.equal(cmd('add').status, 0);
+      assert.equal(cmd('check').status, 0);
       const path = join(dir, m.files[0]);
       writeFileSync(path, 'mine');
       rmSync(join(dir, m.files[1]));

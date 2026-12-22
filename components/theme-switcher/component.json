@@ -1,7 +1,7 @@
 {
   "name": "theme-switcher",
   "category": "controls",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "experimental",
   "source": "Saad-Portfolio v2.4.11 and PULSE-2.1 0b4160f",
   "tags": [
@@ -18,7 +18,8 @@
     "components/theme-switcher/adaptive-favicon.ts",
     "components/theme-switcher/theme-palette.css",
     "components/theme-switcher/theme-switcher.css",
-    "components/theme-switcher/README.md"
+    "components/theme-switcher/README.md",
+    "components/theme-switcher/LICENSE-MIT.txt"
   ],
   "adapters": {
     "react": [

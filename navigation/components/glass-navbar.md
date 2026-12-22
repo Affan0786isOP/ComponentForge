@@ -1,6 +1,6 @@
 # Glass navbar surface
 
-`glass-navbar` · 0.1.0 · experimental
+`glass-navbar` · 0.1.1 · experimental
 
 ## Requirements
 
@@ -12,6 +12,7 @@ Vanilla core with no package dependencies. Use the optional adapter only in a Re
 - [glass-navbar.css](../../components/glass-navbar/glass-navbar.css)
 - [LICENSE.txt](../../components/glass-navbar/LICENSE.txt)
 - [README.md](../../components/glass-navbar/README.md)
+- [LICENSE-MIT.txt](../../components/glass-navbar/LICENSE-MIT.txt)
 
 ## React adapter
 
