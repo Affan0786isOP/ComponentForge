@@ -1,5 +1,7 @@
 # v2.2.0 Git navigation (unreleased)
 
+- Remove project-derived Glass Navbar and Theme Switcher, all associated source snapshots, assets, demos and catalog routes. Retain Animated Icons and all 19 external providers.
+- Add scoped MIT license and installable notice for original work; increment Animated Icons to 0.1.1. Upstream notices remain unchanged.
 - Start at the README and follow the routing matrix, with shortcuts for known IDs and icon ranges.
 - Added guides for 19 providers, 15 categories and 21 non-icon entries, plus 10 composition recipes and 8 compatibility guides.
 - Published reviewed source and notices at stable paths. Provider sync updates navigation and withholds unreviewed source until approval.

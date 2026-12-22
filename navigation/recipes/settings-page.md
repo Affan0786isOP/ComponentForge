@@ -2,7 +2,7 @@
 
 ## Minimum
 
-Use native controls grouped with labels and descriptions. Choose [theme switching](../components/theme-switcher.md) only for an actual appearance preference and [form state](../components/rhf/use-form.md) only when field relationships warrant it.
+Use native controls grouped with labels and descriptions. Use the host's existing appearance control for theme preferences and [form state](../components/rhf/use-form.md) only when field relationships warrant it.
 
 ## Optional additions
 
@@ -10,7 +10,7 @@ A [React Aria button](../components/react-aria/button.md) can support an explici
 
 ## Integration and gaps
 
-Choose a single source of truth for local and remote preferences. Reuse the theme controller and existing save queue. A native checkbox is appropriate for a Boolean preference. The theme switcher only changes appearance. The host supplies persistence, validation, account permissions and conflict recovery.
+Choose a single source of truth for local and remote preferences. Reuse the theme controller and existing save queue. A native checkbox is appropriate for a Boolean preference. The host supplies persistence, validation, account permissions and conflict recovery.
 
 ## Verify
 

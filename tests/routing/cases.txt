@@ -19,7 +19,7 @@ r3f/cube|3d cube|three dimensional cube|rotating cube|cube mesh
 lucide/arrow-right|right arrow icon|arrow right glyph|arrow-right icon|lucide arrow right
 phosphor/arrow-right|multi weight arrow right icon|phosphor right arrow|arrow-right icon with weights|phosphor arrow-right
 animated-icons|loading wheel|spinner|status indicator|loading indicator
-glass-navbar|glass header|glass nav|glass navbar|frosted navigation
-theme-switcher|dark mode switch|light dark toggle|theme toggle|dark mode button
+no_match|glass header|glass nav|glass navbar|frosted navigation
+no_match|dark mode switch|light dark toggle|theme toggle|dark mode button
 no_match|authentication backend|SQL migration|audio synthesizer|video transcoding
 no_match|date picker|dropdown menu|accordion|command palette

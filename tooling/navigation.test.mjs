@@ -216,3 +216,9 @@ test("GitHub-only and offline journeys stay within read limits", () => {
   assert.deepEqual(offline, remote);
   assert(offline.length >= 50);
 });
+
+test("project-derived snapshots and components remain removed", () => {
+  for (const path of ["sources/saad-portfolio", "sources/affan-portfolio-v3", "components/glass-navbar", "components/theme-switcher", "components/ui/theme-switcher.tsx"]) assert(!fs.existsSync(path), path);
+  assert(originals.some(m => m.name === "animated-icons"));
+  assert(!originals.some(m => ["glass-navbar", "theme-switcher"].includes(m.name)));
+});

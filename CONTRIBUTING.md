@@ -24,3 +24,7 @@ Validation checks evidence presence for alpha through stable. Reviewers verify i
 ## Upstream providers
 
 Start with [the v2 contributor guide](docs/v2.md). Keep original source notices intact. Include a small fixture, verified package and license metadata and evidence from the isolated installation suite. Review generated diffs before submitting.
+
+## Licensing
+
+By submitting original contributions intended for inclusion, contributors offer them under the project's [MIT License](LICENSE) unless separately agreed in writing. Contribute only material you have rights to license. Record exact upstream revisions, license, copyright notices and redistribution permission for imports. Preserve upstream terms and attach all applicable notices to the installable files list and generated outputs. Do not add material with unclear permission. See [license scope](LICENSING.md) and [audit gates](docs/licensing-audit.md).

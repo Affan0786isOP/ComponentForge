@@ -1,10 +1,8 @@
 # Vanilla and other hosts
 
-Start with the existing DOM, CSS tokens and module entry point. These experimental originals have no required React runtime.
+Start with the existing DOM, CSS tokens and module entry point. The experimental original has no required React runtime.
 
 - [Animated state icons](../components/animated-icons.md) pair CSS with visible status text.
-- [Glass navbar](../components/glass-navbar.md) adds material to an existing header. The refraction controller is optional.
-- [Theme switcher](../components/theme-switcher.md) needs early initialization and a controller bound to host markup.
 
 Read the chosen file list. Compile TypeScript in the host, serve required assets under the correct base URL and preserve notices. Keep script initialization idempotent. Tear down observers and event handlers when the page or element unmounts.
 

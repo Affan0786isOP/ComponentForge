@@ -104,6 +104,9 @@ function classify(raw) {
   const deny = negative.join(" ");
   const explicit = providers.find((p) => has(q, clean(p.id)));
   const blocked = (id) => has(deny, clean(id.split("/")[0]));
+  // These capabilities have no reviewed implementation in the current catalog.
+  if (!explicit && /\b(?:dark mode|light dark|theme|color scheme) (?:switcher|switch|toggle|button)\b|\b(?:glass|frosted) (?:header|nav|navbar|navigation)\b/.test(q))
+    return { ids: [], why: "no reviewed component for this intent" };
   if (!explicit && /\b(?:loading|success|error|state) icon\b/.test(q))
     return { ids: ["animated-icons"], why: "status feedback" };
   if (
