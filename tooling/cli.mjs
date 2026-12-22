@@ -12,7 +12,7 @@ import { parseArgs } from "node:util";
 import entries from "../registry/registry.json" with { type: "json" };
 const root = fileURLToPath(new URL("../", import.meta.url));
 const {
-  positionals: [cmd = "list", term = "", ...extra],
+  positionals: [requestedCommand = "list", term = "", ...extra],
   values: opts,
 } = parseArgs({
   allowPositionals: true,
@@ -34,8 +34,10 @@ const {
 });
 const { framework = "vanilla", dir = "." } = opts;
 async function run() {
-  if (cmd === "search" && (opts.compact || opts.best || opts.limit))
-    cmd = "route";
+  const cmd =
+    requestedCommand === "search" && (opts.compact || opts.best || opts.limit)
+      ? "route"
+      : requestedCommand;
   if (["route", "plan", "get"].includes(cmd)) {
     if (
       extra.length ||

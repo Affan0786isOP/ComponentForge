@@ -47,3 +47,15 @@ test('discovery and invalid targets', (t) => {
   symlinkSync(dir, join(dir, 'components'), 'junction');
   assert.equal(run('add', 'glass-navbar').status, 2);
 });
+
+for (const flags of [['--compact'], ['--best'], ['--limit', '2']])
+  test('search routes when given ' + flags.join(' '), (t) => {
+    const { run } = fixture(t);
+    const args = ['animated-icons', ...flags, '--json'];
+    const actual = run('search', ...args);
+    assert.equal(actual.status, 0, actual.stderr);
+    const expected = run('route', ...args);
+    assert.equal(expected.status, 0, expected.stderr);
+    assert.equal(JSON.parse(actual.stdout).matches[0].id, 'animated-icons');
+    assert.equal(actual.stdout, expected.stdout);
+  });
