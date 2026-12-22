@@ -1,8 +1,0 @@
-* { box-sizing: border-box; }
-html { background: var(--canvas); color: var(--ink); font: 16px system-ui, sans-serif; }
-body { margin: 0; min-height: 100vh; }
-header { position: sticky; top: 12px; display: flex; align-items: center; justify-content: space-between; margin: 12px; padding: 12px 16px; border-radius: 12px; gap: 12px; }
-main { max-width: 70ch; margin: 15vh auto; padding: 24px; }
-h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.05; }
-p { color: var(--muted); }
-a { color: var(--accent); }

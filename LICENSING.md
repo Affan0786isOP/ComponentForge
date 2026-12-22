@@ -5,10 +5,8 @@ ComponentForge's original work for which Affan holds licensing rights is availab
 ## Component-specific notices
 
 - [Animated Icons](components/animated-icons/LICENSE-MIT.txt): original CSS and adapter, MIT to the extent owned by Affan.
-- [Glass Navbar](components/glass-navbar/LICENSE-MIT.txt): original Affan-controlled portions; retain [upstream MIT notices](components/glass-navbar/LICENSE.txt).
-- [Theme Switcher](components/theme-switcher/LICENSE-MIT.txt): original Affan-controlled portions. The Saad-Portfolio and PULSE extracts retain their existing rights; independent permission to relicense their pre-existing expression has not been established by this audit.
 
-The license does not extend to any earlier third-party/client contribution for which rights have not been confirmed. Reference snapshots under `sources/` are excluded from the project license and retain their existing rights and notices. Do not infer redistribution rights from public visibility. Do not publish or redistribute unverified portions pending clearance.
+Project-derived components and snapshots were removed from the current tree at the owner's request. The license does not extend to third-party contributions for which rights have not been confirmed. Reference snapshots under `sources/` are excluded from the project license and retain their existing rights and notices. Do not infer redistribution rights from public visibility. Do not publish or redistribute unverified portions pending clearance.
 
 ## External providers and dependencies
 

@@ -116,3 +116,10 @@ test("explicit exclusions, constrained frameworks and missing variants", () => {
     true,
   );
 });
+
+test("removed components are unavailable", () => {
+  for (const id of ["glass-navbar", "theme-switcher"]) {
+    assert.throws(() => get(id));
+    assert.equal(route(id).status, "no_match");
+  }
+});

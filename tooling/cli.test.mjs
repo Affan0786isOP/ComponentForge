@@ -53,7 +53,15 @@ test('discovery and invalid targets', (t) => {
   const { dir, run } = fixture(t);
   assert.match(run('search', 'spinner').stdout, /animated-icons/);
   assert.equal(run('add', '../').status, 2);
-  assert.equal(run('add', 'glass-navbar', '--framework', 'vue').status, 2);
+  assert.equal(run('add', 'animated-icons', '--framework', 'vue').status, 2);
   symlinkSync(dir, join(dir, 'components'), 'junction');
-  assert.equal(run('add', 'glass-navbar').status, 2);
+  assert.equal(run('add', 'animated-icons').status, 2);
+});
+
+test('removed project extracts are not installable', (t) => {
+  const { run } = fixture(t);
+  for (const id of ['glass-navbar', 'theme-switcher']) {
+    assert.equal(run('info', id).status, 2);
+    assert.equal(run('add', id).status, 2);
+  }
 });

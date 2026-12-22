@@ -7,14 +7,10 @@ const guides = import.meta.glob<string>("../../components/*/README.md", {
   import: "default",
   eager: true,
 });
-import { ThemeSwitcher } from "../../components/ui/theme-switcher";
-import { GlassNavbar } from "../../components/glass-navbar/adapters/react";
 import { StateIcon } from "../../components/animated-icons/adapters/react";
-import "../../components/theme-switcher/theme-palette.css";
 import "./style.css";
 
 function Preview({ name }: { name: string }) {
-  const [compact, toggle] = useState(true);
   const states = ["loading", "success", "error"] as const;
   const [index, set] = useState(0);
   switch (name) {
@@ -25,25 +21,6 @@ function Preview({ name }: { name: string }) {
             <StateIcon state={states[index]} /> {states[index]}
           </span>
           <button onClick={() => set((index + 1) % 3)}>Next state</button>
-        </>
-      );
-    case "glass-navbar":
-      return (
-        <>
-          <GlassNavbar compact={compact}>
-            <strong>Studio</strong>
-            <span>Works　 Info</span>
-          </GlassNavbar>
-          <button aria-pressed={compact} onClick={() => toggle(!compact)}>
-            Compact
-          </button>
-        </>
-      );
-    case "theme-switcher":
-      return (
-        <>
-          <ThemeSwitcher />
-          <span>Switch gallery theme</span>
         </>
       );
     default:

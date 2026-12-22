@@ -29,16 +29,14 @@ const intents = [
   ["Resize adjacent panes", "layouts", "panels/group"],
   ["Show a simple mesh", "three-dimensional", "r3f/cube"],
   ["Show a loading indicator without React", "feedback", "animated-icons"],
-  ["Add a frosted header", "navigation", "glass-navbar"],
-  ["Switch themes before paint", "originals", "theme-switcher"],
 ];
 const recipes = [
   ["analytics-dashboard", "bklit/line-chart", "tanstack-table/use-react-table"],
   ["admin-dashboard", "tanstack-table/use-react-table", "radix/dialog"],
-  ["portfolio", "glass-navbar"],
+  ["portfolio", "embla/carousel"],
   ["landing-page", "shadcn/button"],
   ["authentication-form", "rhf/use-form"],
-  ["settings-page", "theme-switcher"],
+  ["settings-page", "rhf/use-form"],
   ["pricing-page", "react-aria/button"],
   ["data-table", "tanstack-table/use-react-table"],
   ["command-interface", "radix/dialog"],

@@ -305,38 +305,6 @@
     ]
   },
   {
-    "category": "navigation",
-    "ids": [
-      "glass-navbar"
-    ],
-    "aliases": [
-      "glass header",
-      "glass nav",
-      "glass navbar",
-      "frosted navigation",
-      "navbar",
-      "glass navigation",
-      "frosted header",
-      "navigation bar"
-    ]
-  },
-  {
-    "category": "appearance",
-    "ids": [
-      "theme-switcher"
-    ],
-    "aliases": [
-      "dark mode switch",
-      "light dark toggle",
-      "theme toggle",
-      "dark mode button",
-      "theme switcher",
-      "theme switch",
-      "dark mode",
-      "color scheme toggle"
-    ]
-  },
-  {
     "category": "icons",
     "ids": [
       "lucide/arrow-right",

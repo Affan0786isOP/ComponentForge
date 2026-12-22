@@ -1,3 +1,23 @@
+:root {
+  color-scheme: light;
+  --canvas: #f5f6fc;
+  --surface: #fff;
+  --ink: #171b32;
+  --muted: #52586d;
+  --rule: #d6d9e4;
+  --accent: #3730a3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --canvas: #161923;
+    --surface: #212635;
+    --ink: #f5f6fc;
+    --muted: #b9bfd0;
+    --rule: #495269;
+    --accent: #b7b0ff;
+  }
+}
 * {
   box-sizing: border-box;
 }
@@ -14,8 +34,7 @@ main {
 }
 .brand,
 footer,
-.tools,
-header {
+.tools {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -92,17 +111,6 @@ h2 {
   justify-content: center;
   flex-direction: column;
   gap: 20px;
-}
-.stage.glass-navbar {
-  background:
-    radial-gradient(ellipse at 28% 38%, #ee936b, transparent 48%),
-    linear-gradient(125deg, #ffdbc7, #9a90e4);
-}
-header {
-  width: 90%;
-  padding: 14px;
-  border-radius: 32px;
-  font-size: 14px;
 }
 .animated-icons span {
   font-size: 24px;

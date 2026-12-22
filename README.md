@@ -34,21 +34,19 @@ The first gallery build installs the separate preview lockfile. Open Explore 19 
 
 ```sh
 node tooling/cli.mjs list
-node tooling/cli.mjs search navbar
-node tooling/cli.mjs add glass-navbar --framework react --dir ../my-app
-node tooling/cli.mjs check glass-navbar --framework react --dir ../my-app
-node tooling/cli.mjs diff glass-navbar --framework react --dir ../my-app
+node tooling/cli.mjs search spinner
+node tooling/cli.mjs add animated-icons --framework react --dir ../my-app
+node tooling/cli.mjs check animated-icons --framework react --dir ../my-app
+node tooling/cli.mjs diff animated-icons --framework react --dir ../my-app
 ```
 
 Use a trusted host root. Omit the framework for vanilla. For unqualified IDs the CLI copies source and notices. Install any dependencies listed by the guide and wire your host entry points. Read the copied guide. Check lists every file and diff lists only changed or missing files. Exit codes are 0 for success, 1 for differences and 2 for errors. Add refuses modified files. For upgrades, install into an empty staging directory and merge reviewed changes in your host. No npm publication is required.
 
 ## Catalog
 
-- [Theme Switcher](components/theme-switcher/) includes early initialization, radial reveal and adaptive favicon. Its React adapter stays at components/ui/theme-switcher.tsx for compatibility. See [extraction notes](docs/theme-switcher.md).
-- [Glass Navbar](components/glass-navbar/) includes V3 material, optional refraction and a React header wrapper. Host geometry and navigation remain separate.
 - [Animated Icons](components/animated-icons/) provides original CSS loading, success and error indicators and an optional React adapter.
 
-All three start experimental. Original [Saad](sources/saad-portfolio/), [V3](sources/affan-portfolio-v3/) and [Liquid Glass](sources/liquid-glass/) references retain their provenance. They are excluded from CLI installs.
+Animated Icons remains experimental. The independent [Liquid Glass upstream reference](sources/liquid-glass/) is excluded from CLI installs.
 
 ## Architecture
 
@@ -58,4 +56,4 @@ Run `npm run check` for metadata, TypeScript and CLI tests. Build all demo entri
 
 ## License
 
-Original Affan-controlled ComponentForge work is licensed under [MIT](LICENSE). See [license scope and exceptions](LICENSING.md), [provider sources](SOURCES.md), and [provider notices](licenses/). Third-party code and extracts with unverified rights are not relicensed. The licensing branch remains subject to the [audit's release gates](docs/licensing-audit.md).
+Original Affan-controlled ComponentForge work is licensed under [MIT](LICENSE). See [license scope and exceptions](LICENSING.md), [provider sources](SOURCES.md), and [provider notices](licenses/). Third-party material retains its original licenses. See the [licensing audit](docs/licensing-audit.md) for residual distribution review requirements.

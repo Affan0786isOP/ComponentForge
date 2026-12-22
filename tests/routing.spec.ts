@@ -18,7 +18,7 @@ test("agent links point to the selected revision", async ({
     "/agents/index.html",
     "/api/v1/routes.json",
     "/api/v1/providers/lucide/a.json",
-    "/api/v1/components/theme-switcher.md",
+    "/api/v1/components/animated-icons.md",
   ])
     expect((await request.get(url)).ok()).toBeTruthy();
 });

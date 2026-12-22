@@ -283,14 +283,4 @@ export const originals = {
     "Import icons.css. Use a decorative cf-state-icon with data-state beside visible live status text. Update both together.",
     "Exercise each state, announcements, inherited color and reduced motion.",
   ],
-  "glass-navbar": [
-    "Glass navbar surface",
-    "Apply cf-glass-navbar to the host header and control data-navbar-compact. Keep navigation and geometry in the host. Optional refraction needs cleanup on unmount.",
-    "Check contrast over real content, both themes, forced colors, reduced transparency, resizing and the CSS fallback.",
-  ],
-  "theme-switcher": [
-    "Light and dark theme control",
-    "Load the classic theme-init.js before paint under the host CSP. Map semantic colors and share one controller. Keep the React adapter under components/ui or adjust its relative imports.",
-    "Check first paint, hydration, storage denial, rapid reversals and reduced motion.",
-  ],
 };
