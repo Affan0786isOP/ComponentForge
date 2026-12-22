@@ -55,3 +55,7 @@ All three start experimental. Original [Saad](sources/saad-portfolio/), [V3](sou
 Each component owns a [schema-validated manifest](registry/schemas/component.json). The generator builds a deterministic [index](registry/registry.json) for selective agent discovery, the gallery and the CLI. Physical paths are explicit so existing integrations can migrate independently. [Shared conventions](foundations/) keep tokens and accessibility consistent. The validation workspace is private and separate from copied runtime files.
 
 Run `npm run check` for metadata, TypeScript and CLI tests. Build all demo entries with `npm run build`. Install browser engines with `npx playwright install --with-deps chromium firefox webkit`, then run `npm test`. See [contribution and extraction workflow](CONTRIBUTING.md).
+
+## Licensing (proposal)
+
+MIT licensing is proposed for rights-controlled original ComponentForge work only. Provider code, dependencies, source snapshots and other third-party materials retain their original terms. See [licensing readiness and scope](docs/licensing-audit.md), [provider sources](SOURCES.md), and [provider notices](licenses/). No new license grant is made by this draft.

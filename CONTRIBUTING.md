@@ -24,3 +24,7 @@ Validation checks evidence presence for alpha through stable. Reviewers verify i
 ## Upstream providers
 
 Start with [the v2 contributor guide](docs/v2.md). Keep original source notices intact. Include a small fixture, verified package and license metadata and evidence from the isolated installation suite. Review generated diffs before submitting.
+
+## Proposed licensing policy (pending owner approval)
+
+New contributions to original project-owned code should be offered under MIT once the project adopts it. Contributors must have rights to grant those permissions. Record the exact upstream revision, applicable license, copyright notices and redistribution permission for every import; preserve upstream terms in copied files and generated outputs. Do not add material with unclear permission. The [licensing readiness audit](docs/licensing-audit.md) records the outstanding adoption gates.
